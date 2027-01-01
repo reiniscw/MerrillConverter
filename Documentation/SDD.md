@@ -1146,7 +1146,7 @@ publishes the package with `tools/Publish-Release.ps1`.
 
 The pipeline belongs to the private repository, in which the application is developed.
 The public repository on GitHub gets one commit for each release that is published
-there. `tools/Export-PublicRelease.ps1` makes it from a commit or tag: it leaves out
+there, and between the releases commits that change only documents. `tools/Export-PublicRelease.ps1` makes it from a commit or tag: it leaves out
 `Planning/`, the pipeline and the two scripts for publishing, searches the other files for
 private data and checks that they are complete and unchanged (OP-201).
 

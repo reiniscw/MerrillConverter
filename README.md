@@ -11,6 +11,24 @@ Merrill into Adobe DNG files for Adobe Lightroom and Photoshop (Camera Raw).
 > exposure, highlights, shadows and colour profiles, without a detour through
 > finished TIFF or JPEG pictures.
 
+**[Download the latest version](https://github.com/reiniscw/MerrillConverter/releases/latest)**
+for Windows 11, free and open source. The [installation](#installation) is described below.
+
+![The main window during a run: the file list with the results, the options, and below the list the camera image, the shot data and the histogram of the selected file](Documentation/images/main-window.png)
+
+* **Many files at once:** add files or whole folders, or drag them into the window. The
+  list shows the result of every file.
+* **See what you convert:** camera image, shot data and histogram of the selected file, and
+  a large preview up to 100 %.
+* **Prepared for editing:** noise reduction, correction of the border shading, and options
+  for dark tones, highlights and blue tones.
+* **In English and German,** in the light or the dark mode of Windows, with a help that
+  works without the internet.
+
+| Large preview | Dark mode |
+|---|---|
+| ![The large preview with a sunflower](Documentation/images/large-preview.jpg) | ![The main window in the dark mode](Documentation/images/main-window-dark.png) |
+
 The current version is 0.5.0. Its tests and its acceptance are recorded in the
 [test report](Documentation/TestReport.md); there are also the reports of version
 [0.4.1](Documentation/TestReport-0.4.1.md), which was released without tests of its own,
@@ -22,8 +40,8 @@ in the design documentation, [Documentation/SDD.md](Documentation/SDD.md). The
 changes of each version are listed in [CHANGELOG.md](CHANGELOG.md).
 
 The Merrill Converter is developed in a private repository. The public repository on
-GitHub gets the larger releases, each with one commit and with its installer. The
-planning documents (concept and implementation plan, in `Planning/`) and the build
+GitHub gets the larger releases, each with one commit and with its installer, and
+between them only changes of the documents. The planning documents (concept and implementation plan, in `Planning/`) and the build
 pipeline are not part of it. Where the documents refer to the concept, or to a decision
 `OP-nn`, a work package `WP-nn` or an action `A-nn`, these are entries of the planning
 documents.
@@ -259,7 +277,8 @@ Converter, but not used to train models of artificial intelligence; see
 
 The illustrations of the sensor in `help/` were made for this project and are under
 the Apache License. The two pictures in `help/images/` are computed from the files
-`SDIM0555.X3F` and `_P3M9383.X3F` in `TestData/`.
+`SDIM0555.X3F` and `_P3M9383.X3F` in `TestData/`. The screenshots in
+`Documentation/images/` show these files as well.
 
 The X3F files in `TestData/` are not covered by the Apache License either: they
 come from [raw.pixls.us](https://raw.pixls.us) and are in the public domain
