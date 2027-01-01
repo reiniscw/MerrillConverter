@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Installation, update and uninstalling – Merrill Converter Help</title>
+<link rel="stylesheet" href="../help.css">
+</head>
+<body>
+<header class="page-head">
+  <a class="brand" href="index.html">
+    <img src="logo.svg" alt="Logo of the Merrill Converter" width="56" height="56">
+    <span><span class="brand-name">Merrill Converter</span><span class="brand-sub">Help</span></span>
+  </a>
+  <p class="language-switch"><a href="../de/installation.html" hreflang="de" lang="de">Deutsch</a></p>
+</header>
+<nav aria-label="Help pages">
+  <ul>
+    <li><a href="index.html">Overview</a></li>
+    <li><a href="operation.html">Operation</a></li>
+    <li><a href="options.html">Conversion options</a></li>
+    <li><a href="results.html">Results, causes and notes</a></li>
+    <li><a href="installation.html" aria-current="page">Installation</a></li>
+    <li><a href="foveon.html">Foveon sensor</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+</nav>
+<main>
+<h1>Installation, update and uninstalling</h1>
+
+<h2 id="requirements">Requirements</h2>
+<p>The Merrill Converter is made for Windows 11 on x64 computers. The installer does not block the
+installation on Windows 10 or on Windows 11 for Arm, where the application runs in the emulation of Windows;
+both are without warranty. The installation package contains the .NET runtime that the application needs, so
+you do not have to install .NET.</p>
+
+<h2 id="installing">Installing</h2>
+<p>The application is installed with one MSI package. The dialogs of the installer are in English. The
+installer first shows the notice on warranty and liability and the licence terms of some Microsoft files of the .NET
+runtime. It continues only when you accept them. They are also in the files <code>DISCLAIMER.txt</code> and
+<code>THIRD-PARTY-NOTICES.txt</code> in the installation folder.</p>
+<p>In the installer you choose:</p>
+<ul>
+  <li>the scope of the installation:
+    <ul>
+      <li>for the current user only: this needs no administrator rights and is preselected. Proposed folder:
+        <code>%LocalAppData%\Programs\Merrill Converter</code>;</li>
+      <li>for all users of the computer: the installer requests administrator rights. Proposed folder:
+        <code>%ProgramFiles%\Merrill Converter</code>;</li>
+    </ul>
+  </li>
+  <li>the installation folder, if you want another one than the proposed folder;</li>
+  <li>whether a desktop icon is created; this option is not selected at first.</li>
+</ul>
+<p>An entry in the start menu is always created. The help pages and the licence files are installed with the
+application.</p>
+
+<h2 id="smartscreen">The SmartScreen warning</h2>
+<p>The MSI package is not signed: it carries no digital signature that confirms its publisher. When you start
+a package that Windows knows as downloaded from the internet, Microsoft Defender SmartScreen can therefore
+show a warning with the title “Windows protected your PC”: it has prevented an unrecognised app from
+starting. The warning means that Windows cannot check the publisher; it does not mean that the package is
+harmful.</p>
+<p>To install nevertheless:</p>
+<ol>
+  <li>In the warning, click “More info”. The name of the package file and the publisher “Unknown publisher”
+    are shown.</li>
+  <li>Check that it is the package of the Merrill Converter that you wanted to start.</li>
+  <li>Click “Run anyway”. The installer starts.</li>
+</ol>
+<p>Do this only for a package that you got from a source you trust. The texts of the warning are shown in the
+language of Windows.</p>
+
+<h2 id="updating">Updating</h2>
+<p>To update, install the MSI package of the newer version. It removes the installed version of the same scope
+(current user or all users) and installs the new one. The new version is installed into the folder of the
+installed version, also when another folder than the proposed one was chosen for it. The settings are
+kept.</p>
+<p>The installer refuses to install an older version over a newer one. To return to an older version,
+uninstall the installed version first.</p>
+
+<h2 id="scope">Changing the scope of the installation</h2>
+<p>A newer package replaces only the installation of the same scope; an installation for the other scope is
+not replaced. <strong>Before you install the application for a different scope</strong> (for all users instead
+of the current user, or the other way round), <strong>uninstall the installed version</strong>. Then install
+for the new scope.</p>
+
+<h2 id="uninstalling">Uninstalling</h2>
+<p>Uninstall the application with the uninstall function of Windows: in the Windows settings under
+Apps &gt; Installed apps, open the menu “…” beside Merrill Converter and choose “Uninstall”. Uninstalling
+removes the installed files, the start menu entry and the desktop icon. Your X3F and DNG files are not
+touched.</p>
+<p>The settings file stays (see <a href="operation.html#settings">Settings</a>). If you want to remove the
+settings as well, delete the folder <code>%AppData%\Merrill Converter</code> yourself.</p>
+</main>
+<footer>
+  <p>Merrill Converter Help · <a href="about.html">Licence and origin</a></p>
+</footer>
+</body>
+</html>

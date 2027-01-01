@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Conversion options – Merrill Converter Help</title>
+<link rel="stylesheet" href="../help.css">
+</head>
+<body>
+<header class="page-head">
+  <a class="brand" href="index.html">
+    <img src="logo.svg" alt="Logo of the Merrill Converter" width="56" height="56">
+    <span><span class="brand-name">Merrill Converter</span><span class="brand-sub">Help</span></span>
+  </a>
+  <p class="language-switch"><a href="../de/options.html" hreflang="de" lang="de">Deutsch</a></p>
+</header>
+<nav aria-label="Help pages">
+  <ul>
+    <li><a href="index.html">Overview</a></li>
+    <li><a href="operation.html">Operation</a></li>
+    <li><a href="options.html" aria-current="page">Conversion options</a></li>
+    <li><a href="results.html">Results, causes and notes</a></li>
+    <li><a href="installation.html">Installation</a></li>
+    <li><a href="foveon.html">Foveon sensor</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+</nav>
+<main>
+<h1>Conversion options</h1>
+
+<p>All ten options are shown together under <span class="ui">Options</span>. The three of the group
+<span class="ui">Target</span> decide which files are taken from a folder and where the DNG files are written.
+The other seven in the groups <span class="ui">Noise</span>, <span class="ui">Colour</span> and
+<span class="ui">Border</span> change the picture in the DNG file. The options are saved and are still set at the next start
+(see <a href="operation.html#settings">Settings</a>). During a run they cannot be changed.
+Keep the mouse pointer on an option to see a short explanation.</p>
+
+<h2 id="fresh">Values in a fresh installation</h2>
+<p><span class="ui">Defaults</span> above the options sets all options back to these values. Only the target
+folder and the language stay as they are.</p>
+<table>
+  <thead>
+    <tr><th>Option</th><th>Value in a fresh installation</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><a href="#target-folder">Target folder</a></td>
+      <td>none (<span class="ui">Next to the X3F files</span>)</td></tr>
+    <tr><td><a href="#existing-target-file"><span class="ui">If the target file exists</span></a></td>
+      <td><span class="ui">Skip</span></td></tr>
+    <tr><td><a href="#include-subfolders"><span class="ui">Include subfolders</span></a></td><td>off</td></tr>
+    <tr><td><a href="#colour-noise-reduction"><span class="ui">Reduce colour noise</span></a></td><td>on</td></tr>
+    <tr><td><a href="#luminance-noise-reduction"><span class="ui">also luminance noise</span></a></td><td>on</td></tr>
+    <tr><td><a href="#dark-tone-desaturation"><span class="ui">Desaturate dark tones</span></a></td><td>on</td></tr>
+    <tr><td><a href="#highlight-desaturation"><span class="ui">Desaturate highlights</span></a></td><td>off</td></tr>
+    <tr><td><a href="#additional-border-correction"><span class="ui">Extra correction of border shading</span></a></td><td>on</td></tr>
+    <tr><td><a href="#colour-mode-matrix"><span class="ui">Apply colour matrix of colour mode</span></a></td><td>off</td></tr>
+    <tr><td><a href="#blue-tone-adjustment"><span class="ui">Adjust blue tones</span></a></td><td>on</td></tr>
+  </tbody>
+</table>
+
+<h2 id="target-folder">Target folder</h2>
+<p>The button under <span class="ui">Target</span> shows the target folder. A click on it opens a folder dialog
+in which you choose it. To its right, the cross removes the target folder again, and the folder symbol shows it
+in Explorer.</p>
+<h3 id="without-target-folder">Without a target folder</h3>
+<p>The button shows <span class="ui">Next to the X3F files</span>. Each DNG
+file is written into the folder of its X3F file, also when the files come from several folders.</p>
+<h3 id="with-target-folder">With a target folder</h3>
+<ul>
+  <li>A file that you added individually is written directly into the target folder.</li>
+  <li>A file that you added with a folder is written into the target folder under the name of the added
+    folder, followed by the path of the file inside that folder. The structure of the folder and of its
+    subfolders is thus rebuilt in the target folder.</li>
+  <li>When the added folder is the root of a drive, for example a memory card <code>E:\</code>, which has no
+    folder name, this part is left out: the path of the file on the drive follows the target folder
+    directly.</li>
+  <li>Folders that do not exist are created, including the target folder itself.</li>
+</ul>
+<p>Example: target folder <code>D:\DNG</code>, the folder <code>E:\Photos\Holiday</code> added with
+<span class="ui">Include subfolders</span> switched on, and one file added individually:</p>
+<table>
+  <thead>
+    <tr><th>X3F file</th><th>DNG file</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>E:\Photos\Holiday\SDIM0001.X3F</code></td><td><code>D:\DNG\Holiday\SDIM0001.dng</code></td></tr>
+    <tr><td><code>E:\Photos\Holiday\Day 2\SDIM0100.X3F</code></td><td><code>D:\DNG\Holiday\Day 2\SDIM0100.dng</code></td></tr>
+    <tr><td><code>E:\Photos\SDIM0500.X3F</code> (added individually)</td><td><code>D:\DNG\SDIM0500.dng</code></td></tr>
+  </tbody>
+</table>
+<p>The DNG file always has the name of the X3F file with the extension <code>.dng</code>.</p>
+<p>In a fresh installation no target folder is set.</p>
+
+<h2 id="existing-target-file">If the target file exists</h2>
+<p>This rule applies when the DNG file to be written already exists:</p>
+<ul>
+  <li><span class="ui">Skip</span>: the file is not converted and gets the result
+    <span class="ui">Skipped</span>; the file list names the folder of the existing DNG file. The existing file stays unchanged.</li>
+  <li><span class="ui">Overwrite</span>: the existing file is replaced by the new DNG file. It is replaced
+    only when the new DNG file is completely written.</li>
+  <li><span class="ui">Add a number to the name</span>: the DNG file is written as
+    <code>name (n).dng</code>, with the smallest number <code>n</code> from 1 upwards for which no file
+    exists, for example <code>SDIM0128 (1).dng</code> and, if that exists too, <code>SDIM0128 (2).dng</code>.</li>
+</ul>
+<p>The rule also applies when the DNG file appears only during the conversion, for example because another
+program writes it. Only with <span class="ui">Overwrite</span> is an existing file ever replaced.</p>
+<p>Several files of one run can have the same target file, for example two files of the same name from
+different folders that you added individually while a target folder is set. Then the file that stands first
+in the file list is written as if the others did not exist; for each later one the target file counts as
+existing, and the rule applies. The outcome does not depend on which conversion finishes first.</p>
+<p>This applies within one run. When you convert such files in separate runs, the DNG file of the earlier run
+counts as existing. With <span class="ui">Overwrite</span> it is replaced, although the other file in the list
+still shows <span class="ui">Converted</span>.</p>
+<p>In a fresh installation the rule is <span class="ui">Skip</span>.</p>
+
+<h2 id="include-subfolders">Include subfolders</h2>
+<p>When the option is switched on, adding a folder takes the files of all its subfolders as well. With a
+target folder, the subfolders are rebuilt there (see <a href="#with-target-folder">With a target folder</a>).
+The option acts at the moment a folder is added; it does not change the files that are already in the list
+(see <a href="operation.html#subfolders">Folders and subfolders</a>).</p>
+<p>In a fresh installation the option is off.</p>
+
+<h2 id="picture">Options for the picture</h2>
+<p>The following seven options change the picture in the DNG file. They were judged by comparing Adobe’s
+rendering of the DNG, as Lightroom and Camera Raw show it, with the camera image, the picture that the
+camera itself computes and stores in the X3F file. With the values of a fresh installation the DNG comes
+close to the camera image.</p>
+<p>An option acts on the files that are converted after the change. To see its effect on a file that is
+already converted, convert the file again, for example with the rule <span class="ui">Overwrite</span> or
+<span class="ui">Add a number to the name</span>.</p>
+
+<h3 id="colour-noise-reduction">Reduce colour noise</h3>
+<p><strong>What it does:</strong> it smooths the colour noise, the coloured speckles in even areas such as
+sky or water. It does not smooth the brightness of the picture; fine detail is kept. For the brightness
+noise there is an option of its own that works together with this one
+(see <a href="#luminance-noise-reduction">also luminance noise</a>).</p>
+<p><strong>What was observed:</strong> without the noise reduction, shots at ISO 100 have about as little
+colour noise as the camera image. At ISO 400 the colour noise is 10 to 40 times stronger than in the camera
+image; even areas are speckled green and violet. With the noise reduction the colour noise at ISO 400 is at
+the level of the camera image. Edges and small coloured details are kept; colours do not bleed. The strength
+is fixed and does not depend on the ISO value of the shot. It was checked with shots up to ISO 400.</p>
+<p><strong>When to switch it off:</strong> when you want to treat the colour noise entirely in your raw
+converter.</p>
+<p><strong>Fresh installation:</strong> on.</p>
+
+<h3 id="luminance-noise-reduction">Also reduce luminance noise</h3>
+<p><strong>Background:</strong> the sensor has three layers with different amounts of noise. After the white
+balance the bottom layer is the noisiest in dark parts of the picture and the top layer the quietest.</p>
+<p><strong>What it does:</strong> it takes the brightness of each pixel mainly from the upper, quieter layer
+instead of from all three in equal parts. Each pixel is computed on its own: nothing is smoothed, and the
+resolution is kept. The option acts only together with the
+<a href="#colour-noise-reduction">colour noise reduction</a>. While that one is off, the option is locked; it
+keeps its value.</p>
+<p><strong>What was observed:</strong> in even dark areas the brightness noise was 11 to 27&nbsp;% lower in all
+shots that were measured. In mid-tones the effect is smaller; in light tones the noise can rise slightly, by at
+most 0.02 of 100 brightness steps. It was checked with shots up to ISO 400.</p>
+<p><strong>Please note:</strong> the step changes the raw data. Where the colour noise reduction changes the
+colour, for example at small coloured details, a place can become slightly lighter or darker.</p>
+<p><strong>When to switch it off:</strong> when you want to keep the brightness as version 0.1.0 wrote it, or
+want to treat the noise entirely in your raw converter.</p>
+<p><strong>Fresh installation:</strong> on.</p>
+
+<h3 id="dark-tone-desaturation">Desaturate dark tones</h3>
+<p><strong>Why:</strong> in dark parts of the picture the camera image is clearly less colourful than the
+raw data; the camera takes colour out there. This begins already in the darker mid-tones, not only in deep
+shadows. Without this step the DNG shows greenish-blue shadows in dark shots where the camera image is grey.
+This is not a fault of the black level.</p>
+<p><strong>What it does:</strong> it takes colour out of dark tones as the camera does: the darker an area,
+the more colour is taken out; at least about a third of the colour remains. How dark an area is, is judged
+over a small area around each pixel, so that the noise of single pixels does not decide. The brightness of
+each pixel stays unchanged.</p>
+<p><strong>What was observed:</strong> with the step, night shots and dark water are grey-blue as in the
+camera image instead of greenish-blue. Single hues can differ: blue areas of a night shot were violet-blue in
+the camera image and turquoise-blue in Adobe’s rendering. The step was tuned with 20 shots of the
+DP1&nbsp;Merrill and the DP2&nbsp;Merrill, for Adobe’s rendering with the tone curve of the camera image that
+the DNG contains. For the one shot of the DP3&nbsp;Merrill that was checked it fits; for the one shot of the
+SD1&nbsp;Merrill it takes out too little colour.</p>
+<p><strong>Keep in mind:</strong> the step changes the raw data. The colour that it takes out is no longer in
+the DNG file.</p>
+<p><strong>When to switch it off:</strong> when you want to keep all the colour that the sensor recorded in
+the shadows, for example to work on the colour of the shadows yourself.</p>
+<p><strong>Fresh installation:</strong> on.</p>
+
+<h3 id="highlight-desaturation">Desaturate highlights</h3>
+<p><strong>Why:</strong> the camera draws very bright colours towards white. Above about half of the
+brightness at which the camera image becomes white, the camera image is the paler the brighter a spot is.
+Without this step, coloured overexposed areas look different in Adobe’s rendering: the sky around a setting
+sun, for example, shows a hard edge in strong orange around a small white sun instead of a large, soft white
+glow, and bright areas that are white in the camera image are slightly cream-coloured. The DNG keeps the
+colour that the sensor recorded there, and more detail in the highlights than the camera image: about half a
+stop at ISO 100 and about two and a half stops at ISO 400.</p>
+<p><strong>What it does:</strong> it draws very bright colours towards white as the camera does. Below about
+56&nbsp;% of the brightness at which the camera image becomes white the colour stays; from about 96&nbsp;% on
+it is gone; in between it fades out evenly.</p>
+<p><strong>What was observed:</strong> with the step, the sunset shows a large white glow with a soft edge as
+in the camera image, and the bright area is white. Differences remain: the glow is slightly smaller and light
+grey, and its edge runs through pink to orange instead of through yellow. All other colours stay as they
+are. Per file 0 to 23&nbsp;% of the pixels change, in half of the files less than 0.1&nbsp;%. The rule is
+derived from few shots.</p>
+<p><strong>Keep in mind:</strong> the step changes the raw data. Where it makes the picture white, the DNG
+holds no colour any more, only the brightness. If you reduce the exposure or recover the highlights in
+Lightroom, you get grey there instead of the colour that the sensor recorded. This is why the step is off in
+a fresh installation.</p>
+<p><strong>When to switch it on:</strong> when you want bright, coloured highlights such as sunsets or lights
+to look as in the camera image and do not intend to recover them.</p>
+<p><strong>Fresh installation:</strong> off.</p>
+
+<h3 id="additional-border-correction">Extra correction of border shading</h3>
+<p><strong>Background:</strong> the camera stores tables that correct the darkening and the colour cast
+towards the edges of the picture. The Merrill Converter always writes them into the DNG as a correction
+table when the file contains them; without the correction the edges of the picture are visibly green. Even with these tables, grey areas lack up to
+10&nbsp;% of red towards the edges.</p>
+<p><strong>What it does:</strong> it corrects red and blue towards the edges in addition, with a further value
+that the camera stores for each white balance setting. The correction goes into the correction table of the
+DNG; the raw data stay unchanged.</p>
+<p><strong>What was observed:</strong> with the step, the lack of red at the edges of the DP1&nbsp;Merrill
+shots fell to at most about 0.5&nbsp;%; for the DP2&nbsp;Merrill no remaining deviation could be shown within
+the accuracy of the measurement. The one shot of the DP3&nbsp;Merrill that was checked fits in a visual
+comparison. The one shot of the SD1&nbsp;Merrill that was checked does not contain the value; it gets the
+note <span class="ui">Additional border correction not available</span>.</p>
+<p><strong>Keep in mind:</strong> no description of this value could be found. The rule is derived from measurements of 8 shots of the DP1&nbsp;Merrill and the DP2&nbsp;Merrill and can be wrong for
+other cameras, lenses or white balance settings.</p>
+<p><strong>When to switch it off:</strong> when the edges of your pictures look reddish or bluish compared
+with the camera image.</p>
+<p><strong>Fresh installation:</strong> on.</p>
+
+<h3 id="colour-mode-matrix">Apply colour matrix of colour mode</h3>
+<p><strong>Background:</strong> on the camera a colour mode is set for each shot, for example Standard or
+Neutral. For each colour mode the camera stores a colour matrix. The matrix of Standard changes nothing; the
+matrix of Neutral takes out about 12&nbsp;% of the colourfulness and leaves grey unchanged.</p>
+<p><strong>What it does:</strong> it chooses, for opening the DNG, a colour profile that contains the colour
+matrix of the colour mode of the shot (see <a href="#colour-profiles">Choosing the colour profile</a>). Only the colour matrix is taken over; the contrast,
+saturation and sharpness settings of the camera are not applied.</p>
+<p><strong>What was observed:</strong> in Adobe’s rendering the matrix brings no clear gain. With it, the
+shots that were measured appear about 10&nbsp;% less colourful than the camera image; some come closer to the
+camera image, about as many move away from it. Very strong colours, which Adobe otherwise renders more
+colourful than the camera image, come closer to it; sky and muted colours can become too grey. Only the modes
+Neutral and Standard were checked.</p>
+<p><strong>When to switch it on:</strong> when you want the more muted colours of the colour mode set on the
+camera, for example Neutral, as the starting point in your raw converter.</p>
+<p><strong>Fresh installation:</strong> off.</p>
+
+<h3 id="blue-tone-adjustment">Adjust blue tones</h3>
+<p><strong>Background:</strong> in Adobe’s rendering cyan and blue tones, for example sky and water, look
+greener than in the camera image.</p>
+<p><strong>What it does:</strong> it chooses, for opening the DNG, a colour profile with a hue table that shifts
+cyan and blue tones towards blue (see <a href="#colour-profiles">Choosing the colour profile</a>). The raw data and all other colours stay unchanged. The two preview images in the DNG show
+the shift as well. The table is the same for all cameras.</p>
+<p><strong>Only in the colour mode Neutral:</strong> the option acts only on shots for which the camera was set to
+the colour mode Neutral. All others, for example in Standard or Vivid, are converted as if it were switched off.
+On a colour chart, taken in Standard, cyan came much closer to the camera image without the shift than with it.
+For the other colour modes there are hardly any shots to compare. If cyan or blue looks greener in Lightroom than
+in the camera image, choose the colour profile with the shift there.</p>
+<p><strong>What was observed:</strong> of 22 shots that were compared, 19 came closer to the camera image and 2
+moved away a little. Light blue sky can become too violet; this was seen in 2 shots. Red and orange still
+differ from the camera image. Artificial light and shots above ISO 400 were not checked.</p>
+<p><strong>When to switch it off:</strong> when sky looks more violet in Lightroom than in the camera image, or when
+you prefer to correct blue tones yourself.</p>
+<p><strong>Fresh installation:</strong> on. In version 0.2.0 it was off in a fresh installation. An update does not
+change saved settings: if the option is off after the update, switch it on yourself.</p>
+
+<h2 id="colour-profiles">Choosing the colour profile in the raw converter</h2>
+<p>Every DNG file contains four colour profiles. The options
+<a href="#colour-mode-matrix"><span class="ui">Apply colour matrix of colour mode</span></a> and
+<a href="#blue-tone-adjustment"><span class="ui">Adjust blue tones</span></a> decide which of them applies
+when the DNG is opened. In Lightroom and Camera Raw you can change to another one without converting the file
+again; the profiles are offered there under the following names.</p>
+<p>For shots that were not taken in the colour mode Neutral, a profile with <em>Blue Off</em> always applies when
+the DNG is opened (see <a href="#blue-tone-adjustment">Adjust blue tones</a>). The others are contained in
+these DNG files as well.</p>
+<table>
+  <thead>
+    <tr><th>Colour profile</th><th>Adjust blue tones</th><th>Apply colour matrix of colour mode</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Merrill Converter</td><td>on</td><td>off</td></tr>
+    <tr><td>Merrill Converter Blue Off</td><td>off</td><td>off</td></tr>
+    <tr><td>Merrill Converter Color Mode</td><td>on</td><td>on</td></tr>
+    <tr><td>Merrill Converter Color Mode Blue Off</td><td>off</td><td>on</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>For shots in the colour mode Standard, the profiles with and without <em>Color Mode</em> look the same,
+    because the matrix of Standard changes nothing. When a file does not contain the matrix of its colour
+    mode, the DNG has only the first two profiles.</li>
+  <li>The preview images in the DNG show the profile that applies when the DNG is opened. They do not change
+    with your choice.</li>
+  <li>The desaturation of dark tones and of highlights uses the matrix of the profile that applies when the DNG is
+    opened. After changing to a profile with the other matrix, the picture therefore differs very slightly
+    from a new conversion with the option changed.</li>
+  <li><strong>Pictures that are already edited:</strong> Lightroom remembers the name of the profile. When you convert a file
+    again that you edited with a DNG of version 0.3.0 and the standard options, it keeps its colours. If it was
+    converted with <span class="ui">Adjust blue tones</span> switched off, as was standard in version 0.2.0,
+    or with <span class="ui">Apply colour matrix of colour mode</span> switched on, the picture changes to the
+    profile <em>Merrill Converter</em>. Then choose the matching profile once.</li>
+</ul>
+</main>
+<footer>
+  <p>Merrill Converter Help · <a href="about.html">Licence and origin</a></p>
+</footer>
+</body>
+</html>

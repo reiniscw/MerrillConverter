@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The MSI package of the Merrill Converter (WP-8.1, WP-8.2; SRS section 3.11).
+
+  One package for x64, unsigned, that installs either for the current user or
+  for all users (Package/@Scope="perUserOrMachine"). It contains the
+  application published self-contained for win-x64 with the .NET runtime and
+  the help pages (folder AppPublishDir), the licence text of the Merrill
+  Converter and the third-party notices.
+
+  The technique follows the installer trial of WP-0.11 (architecture
+  documentation, section 11, T-02).
+
+  The upgrade code identifies the product across all its versions and must
+  never change.
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="Merrill Converter"
+           Manufacturer="Wolfgang Reinisch"
+           Version="$(var.ProductVersion)"
+           UpgradeCode="{508FCB1A-7180-4924-813F-1A9FA5A7182D}"
+           Language="1033"
+           Scope="perUserOrMachine"
+           Compressed="yes">
+
+    <!-- A newer version replaces the installed one of the same scope
+         (SRS-INS-008); an older one over a newer one is refused (SRS-INS-009). -->
+    <MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed. Setup will now exit." />
+    <!-- Windows Installer skips FindRelatedProducts in the execute sequence
+         when the UI sequence has run. At its standard place, before the
+         dialogs, it searches in the scope of the package default and keeps
+         that result even when the user then chooses "all users". It is
+         therefore moved behind the dialogs, so that it searches in the scope
+         the user has chosen (ICE27 reports this order; suppressed in the
+         project file). -->
+    <InstallUISequence>
+      <FindRelatedProducts After="ProgressDlg" />
+    </InstallUISequence>
+    <MediaTemplate EmbedCab="yes" />
+
+    <!-- Icon of the shortcuts and of the entry in the list of installed apps (SRS-ART-008). -->
+    <Icon Id="MerrillConverter.ico" SourceFile="$(var.RepositoryRoot)assets\icon.ico" />
+    <Property Id="ARPPRODUCTICON" Value="MerrillConverter.ico" />
+
+    <!-- Proposed directories of the two scopes (SRS-INS-003). They are
+         computed from the folders of the user and the environment, not from
+         ProgramFiles64Folder, because Windows Installer redirects that folder
+         to %LocalAppData%\Programs while the package is in per-user mode,
+         which is its initial mode. -->
+    <SetProperty Id="WixPerUserFolder" Value="[LocalAppDataFolder]Programs\Merrill Converter\"
+                 Before="CostFinalize" Sequence="both" />
+    <SetProperty Id="WixPerMachineFolder" Value="[%ProgramW6432]\Merrill Converter\"
+                 After="SetWixPerUserFolder" Sequence="both" />
+
+    <!-- An update keeps the installation directory of the installed version
+         (decision of the project owner, 2026-12-22): the directory is written
+         to the registry of the scope (component StartMenuShortcut below) and
+         read back here, for each scope from its own registry hive. A
+         remembered directory takes the place of the proposed one of its
+         scope, in the dialogs and in a silent installation; a directory given
+         on the command line still wins. -->
+    <Property Id="REMEMBEREDPERUSERFOLDER">
+      <RegistrySearch Root="HKCU" Key="Software\Merrill Converter" Name="InstallDirectory" Type="raw" />
+    </Property>
+    <Property Id="REMEMBEREDPERMACHINEFOLDER">
+      <RegistrySearch Root="HKLM" Key="Software\Merrill Converter" Name="InstallDirectory" Type="raw" Bitness="always64" />
+    </Property>
+    <SetProperty Action="SetRememberedPerUserFolder" Id="WixPerUserFolder" Value="[REMEMBEREDPERUSERFOLDER]"
+                 After="SetWixPerMachineFolder" Sequence="both" Condition="REMEMBEREDPERUSERFOLDER" />
+    <SetProperty Action="SetRememberedPerMachineFolder" Id="WixPerMachineFolder" Value="[REMEMBEREDPERMACHINEFOLDER]"
+                 After="SetRememberedPerUserFolder" Sequence="both" Condition="REMEMBEREDPERMACHINEFOLDER" />
+
+    <!-- Installation directory when it was given neither on the command line nor in the dialogs. -->
+    <SetProperty Action="SetAppFolderPerUser" Id="APPLICATIONFOLDER" Value="[WixPerUserFolder]"
+                 After="SetRememberedPerMachineFolder" Sequence="both"
+                 Condition="APPLICATIONFOLDER=&quot;&quot; AND NOT Installed AND (ALLUSERS=&quot;&quot; OR (ALLUSERS=2 AND MSIINSTALLPERUSER=1))" />
+    <SetProperty Action="SetAppFolderPerMachine" Id="APPLICATIONFOLDER" Value="[WixPerMachineFolder]"
+                 After="SetAppFolderPerUser" Sequence="both"
+                 Condition="APPLICATIONFOLDER=&quot;&quot; AND NOT Installed AND (ALLUSERS=1 OR (ALLUSERS=2 AND NOT MSIINSTALLPERUSER=1))" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="APPLICATIONFOLDER" Name="Merrill Converter" />
+    </StandardDirectory>
+
+    <!-- The published application with the .NET runtime and the help pages
+         (SRS-INS-006, SRS-INS-011). The debug symbols are not delivered. -->
+    <ComponentGroup Id="ApplicationFiles" Directory="APPLICATIONFOLDER">
+      <Files Include="$(var.AppPublishDir)**">
+        <Exclude Files="$(var.AppPublishDir)**\*.pdb" />
+      </Files>
+    </ComponentGroup>
+
+    <!-- Licence text of the Merrill Converter, licence of its images
+         (SRS-ART-016), the notice on warranty and liability (SRS-GEN-020)
+         and the third-party notices (SRS-INS-011). -->
+    <ComponentGroup Id="LicenceFiles" Directory="APPLICATIONFOLDER">
+      <Component>
+        <File Source="$(var.RepositoryRoot)LICENSE" KeyPath="yes" />
+      </Component>
+      <Component>
+        <File Source="$(var.RepositoryRoot)LICENSE-IMAGES.txt" KeyPath="yes" />
+      </Component>
+      <Component>
+        <File Source="$(var.RepositoryRoot)DISCLAIMER.txt" KeyPath="yes" />
+      </Component>
+      <Component>
+        <File Source="$(var.RepositoryRoot)THIRD-PARTY-NOTICES.txt" KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+
+    <!-- Start menu entry, always created (SRS-INS-005). HKMU is HKCU for an
+         installation for the current user and HKLM for one for all users.
+         The shortcuts name their target by the directory, not by a file
+         reference, so that the optional desktop shortcut may lie in another
+         feature than the program file (ICE69). -->
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Component Id="StartMenuShortcut">
+        <Shortcut Id="StartMenuShortcut" Name="Merrill Converter"
+                  Target="[APPLICATIONFOLDER]MerrillConverter.exe" WorkingDirectory="APPLICATIONFOLDER" Icon="MerrillConverter.ico" />
+        <RegistryValue Root="HKMU" Key="Software\Merrill Converter" Name="StartMenuShortcut"
+                       Type="integer" Value="1" KeyPath="yes" />
+        <!-- The installation directory, read back by an update (see above). -->
+        <RegistryValue Root="HKMU" Key="Software\Merrill Converter" Name="InstallDirectory"
+                       Type="string" Value="[APPLICATIONFOLDER]" />
+      </Component>
+    </StandardDirectory>
+
+    <!-- Optional desktop shortcut, not selected by default (SRS-INS-004). -->
+    <StandardDirectory Id="DesktopFolder">
+      <Component Id="DesktopShortcut">
+        <Shortcut Id="DesktopShortcut" Name="Merrill Converter"
+                  Target="[APPLICATIONFOLDER]MerrillConverter.exe" WorkingDirectory="APPLICATIONFOLDER" Icon="MerrillConverter.ico" />
+        <RegistryValue Root="HKMU" Key="Software\Merrill Converter" Name="DesktopShortcut"
+                       Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </StandardDirectory>
+
+    <Feature Id="Main" Title="Merrill Converter" Description="The application, its help pages and the start menu entry."
+             Level="1" AllowAbsent="no" Display="expand" ConfigurableDirectory="APPLICATIONFOLDER">
+      <ComponentGroupRef Id="ApplicationFiles" />
+      <ComponentGroupRef Id="LicenceFiles" />
+      <ComponentRef Id="StartMenuShortcut" />
+      <!-- Level 2 is above the default INSTALLLEVEL of 1: the feature is offered but not selected. -->
+      <Feature Id="DesktopShortcut" Title="Desktop icon" Description="Creates an icon on the desktop."
+               Level="2">
+        <ComponentRef Id="DesktopShortcut" />
+      </Feature>
+    </Feature>
+
+    <UIRef Id="InstallerUI" />
+  </Package>
+</Wix>

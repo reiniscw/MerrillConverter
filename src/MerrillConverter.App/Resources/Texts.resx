@@ -1,0 +1,579 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Texts of the user interface in English, the neutral language (SRS-UI-015).
+  Texts.de.resx holds the same keys in German; TC-U-89 fails when a key lacks
+  a text in one of the two languages.
+-->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- Results (SRS-JOB-018) -->
+  <data name="Result_Converted" xml:space="preserve">
+    <value>Converted</value>
+  </data>
+  <data name="Result_Skipped" xml:space="preserve">
+    <value>Skipped (target file exists)</value>
+  </data>
+  <data name="Result_Cancelled" xml:space="preserve">
+    <value>Cancelled</value>
+  </data>
+  <data name="Result_Failed" xml:space="preserve">
+    <value>Failed</value>
+  </data>
+
+  <!-- Causes (SRS-X3F-001, -003, -005, -009, SRS-JOB-016, SRS-JOB-020) -->
+  <data name="Cause_NotAnX3fFile" xml:space="preserve">
+    <value>Not an X3F file</value>
+  </data>
+  <data name="Cause_CameraNotSupported" xml:space="preserve">
+    <value>Camera not supported</value>
+  </data>
+  <data name="Cause_FileHeaderMissing" xml:space="preserve">
+    <value>File header missing or unreadable</value>
+  </data>
+  <data name="Cause_CameraDataMissing" xml:space="preserve">
+    <value>Camera data missing or unreadable</value>
+  </data>
+  <data name="Cause_RawImageMissing" xml:space="preserve">
+    <value>Raw image missing or unreadable</value>
+  </data>
+  <data name="Cause_BlackLevelAreasMissing" xml:space="preserve">
+    <value>Black level areas missing or unreadable</value>
+  </data>
+  <data name="Cause_WhiteLevelMissing" xml:space="preserve">
+    <value>White level missing or unreadable</value>
+  </data>
+  <data name="Cause_ActiveAreaMissing" xml:space="preserve">
+    <value>Active image area missing or unreadable</value>
+  </data>
+  <data name="Cause_WhiteBalanceGainsMissing" xml:space="preserve">
+    <value>White balance gains of the shot missing or unreadable</value>
+  </data>
+  <data name="Cause_OvercastGainsMissing" xml:space="preserve">
+    <value>White balance gains for “Overcast” missing or unreadable</value>
+  </data>
+  <data name="Cause_ColorMatrixMissing" xml:space="preserve">
+    <value>Colour matrix missing or unreadable</value>
+  </data>
+  <data name="Cause_WriteFailed" xml:space="preserve">
+    <value>DNG file cannot be written</value>
+  </data>
+  <data name="Cause_SourceFileNotReadable" xml:space="preserve">
+    <value>Source file cannot be opened or read</value>
+  </data>
+  <data name="Cause_UnexpectedError" xml:space="preserve">
+    <value>Unexpected error</value>
+  </data>
+  <data name="Format_CauseWithMessage" xml:space="preserve">
+    <value>{0}: {1}</value>
+    <comment>{0} is the text of the cause, {1} the message of Windows or of the error.</comment>
+  </data>
+
+  <!-- Notes (SRS-X3F-010, SRS-JOB-019) -->
+  <data name="Note_BorderCorrectionNotAvailable" xml:space="preserve">
+    <value>Border correction not available</value>
+  </data>
+  <data name="Note_AdditionalBorderCorrectionNotAvailable" xml:space="preserve">
+    <value>Additional border correction not available</value>
+  </data>
+  <data name="Note_ColorModeMatrixNotAvailable" xml:space="preserve">
+    <value>Colour matrix of the colour mode not available</value>
+  </data>
+  <data name="Note_IsoValuesNotAvailable" xml:space="preserve">
+    <value>ISO values not available</value>
+  </data>
+
+  <!-- Parts of the main window (SRS-UI-001, SRS-UI-004) -->
+  <data name="Section_FileList" xml:space="preserve">
+    <value>Files</value>
+  </data>
+  <data name="Section_Options" xml:space="preserve">
+    <value>Options</value>
+  </data>
+  <data name="Column_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Column_Directory" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="Column_Result" xml:space="preserve">
+    <value>Result</value>
+  </data>
+
+  <!-- Controls (SRS-UI-001, -002, -003, -008, -021) -->
+  <data name="Command_AddFiles" xml:space="preserve">
+    <value>Add files…</value>
+  </data>
+  <data name="Command_AddFolder" xml:space="preserve">
+    <value>Add folder…</value>
+  </data>
+  <data name="Command_RemoveSelected" xml:space="preserve">
+    <value>Remove selected</value>
+  </data>
+  <data name="Command_ClearList" xml:space="preserve">
+    <value>Clear list</value>
+  </data>
+  <data name="Command_ShowDng" xml:space="preserve">
+    <value>Show DNG</value>
+  </data>
+  <data name="Command_ShowDngInExplorer" xml:space="preserve">
+    <value>Show DNG file in Explorer</value>
+  </data>
+  <data name="Command_LargePreview" xml:space="preserve">
+    <value>Show large preview</value>
+  </data>
+  <data name="Command_Start" xml:space="preserve">
+    <value>Convert all</value>
+  </data>
+  <data name="Command_StartSelected" xml:space="preserve">
+    <value>Convert selected</value>
+  </data>
+  <data name="Command_Retry" xml:space="preserve">
+    <value>Try again</value>
+  </data>
+  <data name="Command_RetryDescription" xml:space="preserve">
+    <value>Converts the failed and cancelled files again, with the options as they are set now</value>
+  </data>
+  <data name="Command_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Command_RemoveTargetDirectory" xml:space="preserve">
+    <value>Remove target folder: save DNG files next to the X3F files</value>
+  </data>
+  <data name="Command_OpenTargetDirectoryInExplorer" xml:space="preserve">
+    <value>Open target folder in Explorer</value>
+  </data>
+  <data name="Command_Help" xml:space="preserve">
+    <value>Help</value>
+  </data>
+
+  <!-- Conversion options (SRS-UI-006, SRS-UI-008, SRS-JOB-010) -->
+  <data name="Option_TargetDirectoryNone" xml:space="preserve">
+    <value>Next to the X3F files</value>
+  </data>
+  <data name="Option_ExistingTargetFile" xml:space="preserve">
+    <value>If the target file exists</value>
+  </data>
+  <data name="ExistingTargetFile_Skip" xml:space="preserve">
+    <value>Skip</value>
+  </data>
+  <data name="ExistingTargetFile_Overwrite" xml:space="preserve">
+    <value>Overwrite</value>
+  </data>
+  <data name="ExistingTargetFile_Rename" xml:space="preserve">
+    <value>Add a number to the name</value>
+  </data>
+  <data name="Option_IncludeSubdirectories" xml:space="preserve">
+    <value>Include subfolders</value>
+  </data>
+  <data name="Option_ColorNoiseReduction" xml:space="preserve">
+    <value>Reduce colour noise</value>
+  </data>
+  <data name="Option_LuminanceNoiseReduction" xml:space="preserve">
+    <value>also luminance noise</value>
+  </data>
+  <data name="Option_DarkToneDesaturation" xml:space="preserve">
+    <value>Desaturate dark tones</value>
+  </data>
+  <data name="Option_HighlightDesaturation" xml:space="preserve">
+    <value>Desaturate highlights</value>
+  </data>
+  <data name="Option_AdditionalBorderCorrection" xml:space="preserve">
+    <value>Extra correction of border shading</value>
+  </data>
+  <data name="Option_ColorModeMatrix" xml:space="preserve">
+    <value>Apply colour matrix of colour mode</value>
+  </data>
+  <data name="Option_BlueToneAdjustment" xml:space="preserve">
+    <value>Adjust blue tones</value>
+  </data>
+
+  <!-- Shot data (SRS-UI-009, SRS-UI-011) -->
+  <data name="ShotData_Camera" xml:space="preserve">
+    <value>Camera</value>
+  </data>
+  <data name="ShotData_Lens" xml:space="preserve">
+    <value>Lens</value>
+  </data>
+  <data name="ShotData_ExposureTime" xml:space="preserve">
+    <value>Exposure time</value>
+  </data>
+  <data name="ShotData_Aperture" xml:space="preserve">
+    <value>Aperture</value>
+  </data>
+  <data name="ShotData_Iso" xml:space="preserve">
+    <value>ISO</value>
+  </data>
+  <data name="ShotData_Unreadable" xml:space="preserve">
+    <value>Shot data cannot be read</value>
+  </data>
+  <data name="Preview_Name" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="Preview_Unavailable" xml:space="preserve">
+    <value>Preview cannot be read</value>
+  </data>
+  <data name="Histogram_Name" xml:space="preserve">
+    <value>Histogram</value>
+  </data>
+  <data name="Histogram_Description" xml:space="preserve">
+    <value>Histogram of the raw data: brightness (area), red, green and blue (lines). Every stop has the same width; the vertical line marks the white of the camera.</value>
+  </data>
+  <data name="Histogram_Unavailable" xml:space="preserve">
+    <value>Histogram cannot be computed</value>
+  </data>
+  <data name="Format_SaturatedShare" xml:space="preserve">
+    <value>Sensor saturated: {0}</value>
+  </data>
+  <data name="Format_LessThan" xml:space="preserve">
+    <value>less than {0}</value>
+  </data>
+
+  <!-- Language (SRS-UI-017) -->
+  <data name="Label_Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Language_German" xml:space="preserve">
+    <value>Deutsch</value>
+    <comment>Each language is shown in its own name.</comment>
+  </data>
+  <data name="Language_English" xml:space="preserve">
+    <value>English</value>
+    <comment>Each language is shown in its own name.</comment>
+  </data>
+  <data name="Message_LanguageChanged" xml:space="preserve">
+    <value>The new language takes effect the next time the application starts.</value>
+  </data>
+
+  <!-- Closing during a run (SRS-UI-014) -->
+  <data name="Message_ConfirmClose" xml:space="preserve">
+    <value>A conversion is running. Cancel it and close the application?</value>
+  </data>
+
+  <!-- Name and version (SRS-UI-022) -->
+  <data name="Format_Version" xml:space="preserve">
+    <value>Version {0}</value>
+    <comment>{0} is the version number, for example 0.1.0.</comment>
+  </data>
+
+  <!-- Result in the file list (SRS-UI-004) -->
+  <data name="Format_ResultWithDetails" xml:space="preserve">
+    <value>{0}: {1}</value>
+    <comment>{0} is the result, {1} the cause of a failure, the notes of a converted file or the folder of the existing target file of a skipped file.</comment>
+  </data>
+
+  <!-- Titles and filter of the dialogs (SRS-UI-002, SRS-UI-008) -->
+  <data name="Dialog_AddFiles" xml:space="preserve">
+    <value>Add X3F files</value>
+  </data>
+  <data name="Dialog_AddFolder" xml:space="preserve">
+    <value>Add folder with X3F files</value>
+  </data>
+  <data name="Dialog_ChooseTargetDirectory" xml:space="preserve">
+    <value>Choose target folder</value>
+  </data>
+  <data name="Dialog_FileFilter" xml:space="preserve">
+    <value>X3F files (*.x3f)|*.x3f|All files (*.*)|*.*</value>
+    <comment>Filter of the file dialog: pairs of text and pattern, separated by |.</comment>
+  </data>
+
+  <!-- Failures that the user is told about (decision of the project owner) -->
+  <data name="Message_SettingsNotSaved" xml:space="preserve">
+    <value>The settings cannot be saved</value>
+    <comment>Followed by the message of Windows, as in Format_CauseWithMessage.</comment>
+  </data>
+  <data name="Message_FolderNotReadable" xml:space="preserve">
+    <value>The folder “{0}” cannot be read</value>
+    <comment>{0} is the folder. Followed by the message of Windows, as in Format_CauseWithMessage.</comment>
+  </data>
+  <data name="Message_PathNotFound" xml:space="preserve">
+    <value>“{0}” was not found, or its drive does not answer. Nothing was added from it.</value>
+    <comment>{0} is a path that was dragged into the window and is neither a file nor a folder.</comment>
+  </data>
+  <data name="Message_PathsNotAdded" xml:space="preserve">
+    <value>Nothing was added from {0} paths:</value>
+    <comment>{0} is a number of at least 2. Followed by the paths, one per line, each with its reason as in Format_CauseWithMessage.</comment>
+  </data>
+  <data name="Reason_PathNotFound" xml:space="preserve">
+    <value>not found, or the drive does not answer</value>
+    <comment>The reason after a path in the list of Message_PathsNotAdded.</comment>
+  </data>
+  <data name="Format_AndMore" xml:space="preserve">
+    <value>and {0} more</value>
+    <comment>The last line of a list that is cut off; {0} is the number of the entries that are not shown.</comment>
+  </data>
+  <data name="Message_HelpNotOpened" xml:space="preserve">
+    <value>The help page cannot be opened: {0}</value>
+    <comment>{0} is the full path of the help page.</comment>
+  </data>
+  <data name="Message_FolderMissing" xml:space="preserve">
+    <value>The folder “{0}” does not exist.</value>
+  </data>
+  <data name="Message_ExplorerNotOpened" xml:space="preserve">
+    <value>Windows cannot show “{0}” in Explorer.</value>
+  </data>
+  <data name="State_Waiting" xml:space="preserve">
+    <value>Waiting</value>
+  </data>
+  <data name="State_Converting" xml:space="preserve">
+    <value>Converting …</value>
+  </data>
+  <data name="Format_SkippedInList" xml:space="preserve">
+    <value>Skipped: DNG in {0}</value>
+    <comment>The result of a skipped file in the file list; {0} is the end of the path of the directory with the existing DNG file.</comment>
+  </data>
+  <data name="Count_Converted" xml:space="preserve">
+    <value>converted</value>
+    <comment>Follows a number, for example "11 converted".</comment>
+  </data>
+  <data name="Count_Skipped" xml:space="preserve">
+    <value>skipped</value>
+    <comment>Follows a number, for example "11 converted".</comment>
+  </data>
+  <data name="Count_Cancelled" xml:space="preserve">
+    <value>cancelled</value>
+    <comment>Follows a number, for example "11 converted".</comment>
+  </data>
+  <data name="Count_Failed" xml:space="preserve">
+    <value>failed</value>
+    <comment>Follows a number, for example "11 converted".</comment>
+  </data>
+  <data name="Command_AddFilesShort" xml:space="preserve">
+    <value>Files…</value>
+    <comment>In a narrow window in place of Command_AddFiles.</comment>
+  </data>
+  <data name="Command_AddFolderShort" xml:space="preserve">
+    <value>Folder…</value>
+    <comment>In a narrow window in place of Command_AddFolder.</comment>
+  </data>
+  <data name="Command_Remove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="Command_Clear" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="Command_ResetOptions" xml:space="preserve">
+    <value>Defaults</value>
+  </data>
+  <data name="Command_ResetOptionsDescription" xml:space="preserve">
+    <value>Set all options to the values of a new installation; target folder and language stay</value>
+  </data>
+  <data name="Command_Previous" xml:space="preserve">
+    <value>Previous file (left arrow)</value>
+  </data>
+  <data name="Command_Next" xml:space="preserve">
+    <value>Next file (right arrow)</value>
+  </data>
+  <data name="Command_FitWindow" xml:space="preserve">
+    <value>Fit</value>
+  </data>
+  <data name="Command_FitWindowDescription" xml:space="preserve">
+    <value>Show the whole image</value>
+  </data>
+  <data name="Command_ActualSize" xml:space="preserve">
+    <value>100%</value>
+  </data>
+  <data name="Command_ActualSizeDescription" xml:space="preserve">
+    <value>Show every pixel of the image; move the visible part by dragging it with the mouse or with Ctrl and the arrow keys</value>
+  </data>
+  <data name="Format_Shortcut" xml:space="preserve">
+    <value>{0} ({1})</value>
+    <comment>A command with its key, as tooltip.</comment>
+  </data>
+  <data name="Key_Delete" xml:space="preserve">
+    <value>Del</value>
+  </data>
+  <data name="Key_AddFiles" xml:space="preserve">
+    <value>Ctrl+O</value>
+  </data>
+  <data name="Key_AddFolder" xml:space="preserve">
+    <value>Ctrl+Shift+O</value>
+  </data>
+  <data name="Key_Help" xml:space="preserve">
+    <value>F1</value>
+  </data>
+  <data name="Key_Cancel" xml:space="preserve">
+    <value>Esc</value>
+  </data>
+  <data name="FileList_EmptyTitle" xml:space="preserve">
+    <value>Drag X3F files or folders here</value>
+  </data>
+  <data name="FileList_EmptyHint" xml:space="preserve">
+    <value>or add them above (Ctrl+O)</value>
+  </data>
+  <data name="SelectedFile_None" xml:space="preserve">
+    <value>Select a file to see its preview, shot data and histogram</value>
+  </data>
+  <data name="Histogram_Pending" xml:space="preserve">
+    <value>being computed …</value>
+  </data>
+  <data name="Preview_WindowTitle" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="Format_Position" xml:space="preserve">
+    <value>{0} of {1}</value>
+    <comment>The place of a file in the file list, for example "3 of 14".</comment>
+  </data>
+  <data name="Format_RunProgress" xml:space="preserve">
+    <value>{0} of {1} done</value>
+    <comment>{0} and {1} are numbers of files.</comment>
+  </data>
+  <data name="Format_RemainingSeconds" xml:space="preserve">
+    <value>about {0} seconds left</value>
+  </data>
+  <data name="Remaining_OneMinute" xml:space="preserve">
+    <value>about 1 minute left</value>
+  </data>
+  <data name="Format_RemainingMinutes" xml:space="preserve">
+    <value>about {0} minutes left</value>
+  </data>
+  <data name="Format_RemainingHours" xml:space="preserve">
+    <value>about {0} h {1} min left</value>
+  </data>
+  <data name="Group_Target" xml:space="preserve">
+    <value>Target</value>
+  </data>
+  <data name="Group_Noise" xml:space="preserve">
+    <value>Noise</value>
+  </data>
+  <data name="Group_Color" xml:space="preserve">
+    <value>Colour</value>
+  </data>
+  <data name="Group_Border" xml:space="preserve">
+    <value>Border</value>
+  </data>
+  <data name="Option_ExistingTargetFileDescription" xml:space="preserve">
+    <value>What happens when the DNG file already exists: do not convert, replace it, or save under a new name</value>
+  </data>
+  <data name="Option_IncludeSubdirectoriesDescription" xml:space="preserve">
+    <value>When a folder is added, the files of its subfolders are added as well. Files that are already in the list are not affected.</value>
+  </data>
+  <data name="Option_ColorNoiseReductionDescription" xml:space="preserve">
+    <value>Smooths coloured speckles in even areas such as sky or water. Fine details are kept.</value>
+  </data>
+  <data name="Option_LuminanceNoiseReductionDescription" xml:space="preserve">
+    <value>Takes the brightness mainly from the top layer of the sensor, which has the least noise. Works only together with the reduction of colour noise.</value>
+  </data>
+  <data name="Option_DarkToneDesaturationDescription" xml:space="preserve">
+    <value>Takes colour out of dark parts of the image, as the camera does. Without this step shadows can turn greenish blue.</value>
+  </data>
+  <data name="Option_HighlightDesaturationDescription" xml:space="preserve">
+    <value>Draws very bright colours towards white, as the camera does. The colour cannot be recovered from the DNG afterwards.</value>
+  </data>
+  <data name="Option_BlueToneAdjustmentDescription" xml:space="preserve">
+    <value>Shifts cyan and blue, which otherwise look too green in Lightroom. Works only for shots in the colour mode Neutral.</value>
+  </data>
+  <data name="Option_ColorModeMatrixDescription" xml:space="preserve">
+    <value>Applies the colours of the colour mode that was set on the camera. Neutral, for example, gives slightly paler colours.</value>
+  </data>
+  <data name="Option_AdditionalBorderCorrectionDescription" xml:space="preserve">
+    <value>Corrects red and blue towards the borders of the image with a further value of the camera. The raw data stay unchanged.</value>
+  </data>
+  <data name="Message_ConfirmCloseTitle" xml:space="preserve">
+    <value>Cancel the conversion?</value>
+  </data>
+  <data name="Message_ConfirmCloseAccept" xml:space="preserve">
+    <value>Cancel and close</value>
+  </data>
+  <data name="Message_ConfirmCloseDecline" xml:space="preserve">
+    <value>Keep converting</value>
+  </data>
+  <data name="Command_Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="AccessKey_Command_AddFiles" xml:space="preserve">
+    <value>F</value>
+    <comment>The letter that reaches the control together with Alt. It must occur in the text and only once in the window.</comment>
+  </data>
+  <data name="AccessKey_Command_AddFolder" xml:space="preserve">
+    <value>O</value>
+    <comment>The letter that reaches the control together with Alt. It must occur in the text and only once in the window.</comment>
+  </data>
+  <data name="AccessKey_Command_Remove" xml:space="preserve">
+    <value>R</value>
+    <comment>The letter that reaches the control together with Alt. It must occur in the text and only once in the window.</comment>
+  </data>
+  <data name="AccessKey_Command_Clear" xml:space="preserve">
+    <value>L</value>
+    <comment>The letter that reaches the control together with Alt. It must occur in the text and only once in the window.</comment>
+  </data>
+  <data name="AccessKey_Command_ShowDng" xml:space="preserve">
+    <value>N</value>
+    <comment>The letter that reaches the control together with Alt. It must occur in the text and only once in the window.</comment>
+  </data>
+  <data name="AccessKey_Command_Start" xml:space="preserve">
+    <value>A</value>
+    <comment>The letter that reaches the control together with Alt. It must occur in the text and only once in the window.</comment>
+  </data>
+  <data name="AccessKey_Command_StartSelected" xml:space="preserve">
+    <value>V</value>
+    <comment>The letter that reaches the control together with Alt. It must occur in the text and only once in the window.</comment>
+  </data>
+  <data name="AccessKey_Command_Cancel" xml:space="preserve">
+    <value>C</value>
+    <comment>The letter that reaches the control together with Alt. It must occur in the text and only once in the window.</comment>
+  </data>
+  <data name="AccessKey_Command_Retry" xml:space="preserve">
+    <value>Y</value>
+    <comment>The letter that reaches the control together with Alt. It must occur in the text and only once in the window.</comment>
+  </data>
+  <data name="AccessKey_Command_Help" xml:space="preserve">
+    <value>H</value>
+    <comment>The letter that reaches the control together with Alt. It must occur in the text and only once in the window.</comment>
+  </data>
+  <data name="AccessKey_Command_ResetOptions" xml:space="preserve">
+    <value>D</value>
+    <comment>The letter that reaches the control together with Alt. It must occur in the text and only once in the window.</comment>
+  </data>
+  <data name="AccessKey_Group_Target" xml:space="preserve">
+    <value>T</value>
+    <comment>The letter that reaches the control together with Alt. It must occur in the text and only once in the window.</comment>
+  </data>
+  <data name="AccessKey_Option_ExistingTargetFile" xml:space="preserve">
+    <value>I</value>
+    <comment>The letter that reaches the control together with Alt. It must occur in the text and only once in the window.</comment>
+  </data>
+  <data name="AccessKey_Option_IncludeSubdirectories" xml:space="preserve">
+    <value>S</value>
+    <comment>The letter that reaches the control together with Alt. It must occur in the text and only once in the window.</comment>
+  </data>
+  <data name="AccessKey_Option_ColorNoiseReduction" xml:space="preserve">
+    <value>E</value>
+    <comment>The letter that reaches the control together with Alt. It must occur in the text and only once in the window.</comment>
+  </data>
+  <data name="AccessKey_Option_LuminanceNoiseReduction" xml:space="preserve">
+    <value>U</value>
+    <comment>The letter that reaches the control together with Alt. It must occur in the text and only once in the window.</comment>
+  </data>
+  <data name="AccessKey_Option_DarkToneDesaturation" xml:space="preserve">
+    <value>K</value>
+    <comment>The letter that reaches the control together with Alt. It must occur in the text and only once in the window.</comment>
+  </data>
+  <data name="AccessKey_Option_HighlightDesaturation" xml:space="preserve">
+    <value>G</value>
+    <comment>The letter that reaches the control together with Alt. It must occur in the text and only once in the window.</comment>
+  </data>
+  <data name="AccessKey_Option_BlueToneAdjustment" xml:space="preserve">
+    <value>B</value>
+    <comment>The letter that reaches the control together with Alt. It must occur in the text and only once in the window.</comment>
+  </data>
+  <data name="AccessKey_Option_ColorModeMatrix" xml:space="preserve">
+    <value>M</value>
+    <comment>The letter that reaches the control together with Alt. It must occur in the text and only once in the window.</comment>
+  </data>
+  <data name="AccessKey_Option_AdditionalBorderCorrection" xml:space="preserve">
+    <value>X</value>
+    <comment>The letter that reaches the control together with Alt. It must occur in the text and only once in the window.</comment>
+  </data>
+</root>

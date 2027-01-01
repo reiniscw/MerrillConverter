@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Bedienung – Hilfe zum Merrill Converter</title>
+<link rel="stylesheet" href="../help.css">
+</head>
+<body>
+<header class="page-head">
+  <a class="brand" href="index.html">
+    <img src="logo.svg" alt="Logo des Merrill Converter" width="56" height="56">
+    <span><span class="brand-name">Merrill Converter</span><span class="brand-sub">Hilfe</span></span>
+  </a>
+  <p class="language-switch"><a href="../en/operation.html" hreflang="en" lang="en">English</a></p>
+</header>
+<nav aria-label="Seiten der Hilfe">
+  <ul>
+    <li><a href="index.html">Übersicht</a></li>
+    <li><a href="operation.html" aria-current="page">Bedienung</a></li>
+    <li><a href="options.html">Konvertierungsoptionen</a></li>
+    <li><a href="results.html">Ergebnisse, Ursachen und Hinweise</a></li>
+    <li><a href="installation.html">Installation</a></li>
+    <li><a href="foveon.html">Foveon-Sensor</a></li>
+    <li><a href="about.html">Über</a></li>
+  </ul>
+</nav>
+<main>
+<h1>Bedienung</h1>
+
+<h2 id="main-window">Das Hauptfenster</h2>
+<p>Alles, was Sie für eine Konvertierung brauchen, finden Sie im Hauptfenster; ein weiteres Fenster für
+Optionen gibt es nicht. Das Hauptfenster hat diese Teile:</p>
+<ul>
+  <li>Die Dateiliste. Sie zeigt für jede Datei die Spalten <span class="ui">Name</span>,
+    <span class="ui">Ordner</span> und, während und nach einem Lauf, <span class="ui">Ergebnis</span>. Darüber
+    stehen die Befehle für die Liste.</li>
+  <li><span class="ui">Optionen</span>: alle zehn Optionen, gemeinsam sichtbar
+    (siehe <a href="options.html">Konvertierungsoptionen</a>).</li>
+  <li>Zu der Datei, die in der Liste ausgewählt ist: links ein <a href="#preview">Vorschaubild</a>, in der
+    Mitte ihr Name und die <a href="#shot-data">Aufnahmedaten</a>, rechts ein
+    <a href="#histogram">Histogramm</a>. In einem schmalen Fenster stehen die Aufnahmedaten darunter.</li>
+  <li><span class="ui">Alle konvertieren</span>, <span class="ui">Auswahl konvertieren</span> und
+    <span class="ui">Abbrechen</span>: einen Lauf mit allen oder mit den ausgewählten Dateien starten und ihn
+    abbrechen. <span class="ui">Abbrechen</span> beendet auch eine
+    <a href="#subfolders">Suche nach Dateien</a>.</li>
+  <li>Die Fortschrittsanzeige eines Laufs. Nach dem Lauf stehen darunter die Anzahlen der Ergebnisse und,
+    wenn Dateien fehlgeschlagen oder abgebrochen sind, <a href="#retry"><span class="ui">Erneut
+    versuchen</span></a>.</li>
+  <li>Unten rechts die Version der Anwendung, die <a href="#language">Sprache</a> der Oberfläche und
+    <span class="ui">Hilfe</span>, das diese Hilfe öffnet.</li>
+</ul>
+<p>In einem schmalen Fenster zeigen einige Befehle nur ihr Symbol. Bleiben Sie mit dem Mauszeiger darauf stehen,
+erscheint ihr Name, oft mit der Taste (siehe <a href="#keyboard">Bedienung mit der Tastatur</a>).</p>
+<p>Das Hauptfenster erscheint im hellen oder im dunklen Modus, je nachdem, welcher App-Modus in Windows
+eingestellt ist.</p>
+
+<h2 id="adding">Dateien und Ordner hinzufügen</h2>
+<ul>
+  <li><span class="ui">Dateien hinzufügen…</span> öffnet einen Dateidialog, in dem Sie X3F-Dateien
+    auswählen.</li>
+  <li><span class="ui">Ordner hinzufügen…</span> öffnet einen Ordnerdialog, in dem Sie einen Ordner
+    auswählen.</li>
+  <li>Sie können Dateien und Ordner auch in das Hauptfenster ziehen, zum Beispiel aus dem
+    Datei-Explorer. Ein Rahmen um die Liste zeigt, dass Sie sie loslassen können.</li>
+</ul>
+<p>In die Liste kommen nur Dateien mit der Endung <code>.x3f</code>, in beliebiger Groß- und Kleinschreibung
+(also auch <code>.X3F</code>). Alle anderen Dateien werden ohne Hinweis übergangen. Sie können also auch einen
+Ordner hinzufügen, der andere Dateien enthält, zum Beispiel JPEG-Dateien.</p>
+
+<h3 id="subfolders">Ordner und Unterordner</h3>
+<p>Ein Ordner wird in dem Moment durchsucht, in dem Sie ihn hinzufügen. Aufgenommen werden die Dateien, die
+direkt darin liegen. Ist die Option <span class="ui">Unterordner einbeziehen</span> in diesem Moment
+eingeschaltet, werden auch die Dateien aller seiner Unterordner aufgenommen. Verknüpfungen zu anderen Ordnern
+(Junctions und symbolische Links) werden nicht verfolgt.</p>
+<p>Die Option wirkt nur beim Hinzufügen eines Ordners: Wenn Sie sie später ein- oder ausschalten, ändert das
+nichts an den Dateien, die schon in der Liste stehen. Um die Unterordner eines Ordners aufzunehmen, den Sie
+ohne sie hinzugefügt haben, schalten Sie die Option ein und fügen den Ordner noch einmal hinzu.</p>
+<p>Bei einem großen Ordner oder einem langsamen Netzlaufwerk kann die Suche eine Weile dauern. Der Mauszeiger
+zeigt das an. Bis die Suche beendet ist, können Sie keine Konvertierung starten, damit keine die noch fehlenden
+Dateien auslässt. <span class="ui">Abbrechen</span> beendet die Suche; die bis dahin gefundenen Dateien
+bleiben in der Liste. <span class="ui">Leeren</span> beendet sie ebenfalls und leert die Liste.</p>
+<p>Lässt sich aus einer Datei oder einem Ordner nichts hinzufügen, zum Beispiel weil ein Netzlaufwerk nicht
+antwortet, sagt die Anwendung das am Ende der Suche, in einer Meldung für alle.</p>
+
+<h3 id="listed-once">Jede Datei steht nur einmal in der Liste</h3>
+<p>Eine Datei steht nur einmal in der Liste. Fügen Sie sie noch einmal hinzu, einzeln oder mit einem Ordner,
+bleibt es bei der Art, wie sie zuerst hinzugefügt wurde. Das entscheidet darüber, wohin ihre DNG-Datei
+geschrieben wird, wenn ein Zielordner eingestellt ist
+(siehe <a href="options.html#target-folder">Zielordner</a>).</p>
+
+<h3 id="removing">Dateien aus der Liste entfernen</h3>
+<p><span class="ui">Entfernen</span> oder die Taste <kbd>Entf</kbd> entfernt die ausgewählten Dateien aus der
+Liste. <span class="ui">Leeren</span> leert die Liste. Die Dateien auf dem Datenträger bleiben, wie sie sind.</p>
+<p>Die Dateiliste wird nicht gespeichert. Wenn Sie die Anwendung neu starten, ist die Liste leer.</p>
+
+<h3 id="context-menu">Kontextmenü der Liste</h3>
+<p>Ein Klick mit der rechten Maustaste auf die Liste öffnet ein Menü mit den Befehlen für die ausgewählten
+Dateien: <span class="ui">Auswahl konvertieren</span>, <span class="ui">DNG-Datei im Explorer zeigen</span>,
+<span class="ui">Vorschaubild groß anzeigen</span> und <span class="ui">Auswahl entfernen</span>.</p>
+
+<h2 id="shot-data">Aufnahmedaten</h2>
+<p>Wenn Sie eine Datei in der Liste auswählen, erscheinen unter der Liste ihr Name und ihre Aufnahmedaten: Kamera,
+Objektiv, Belichtungszeit, Blende und ISO-Wert.</p>
+<p>Das Objektiv wird mit seiner Brennweite und seiner größten Blende angezeigt, wie die Datei sie speichert,
+zum Beispiel „19 mm F2.8“, bei einem Zoomobjektiv „17-50 mm F2.8“. Einen Objektivnamen enthält die
+X3F-Datei nicht.</p>
+<p>Lassen sich die Aufnahmedaten der ausgewählten Datei nicht lesen, erscheint an ihrer Stelle
+<span class="ui">Aufnahmedaten nicht lesbar</span>. Das gilt auch für eine Datei einer Quattro-Kamera.</p>
+
+<p>Sind mehrere Dateien ausgewählt, gelten Aufnahmedaten, Vorschaubild und Histogramm für die zuerst
+ausgewählte.</p>
+
+<h2 id="preview">Vorschaubild</h2>
+<p>Das Vorschaubild zeigt das Kamerabild, also das Bild, das die Kamera selbst berechnet und in der X3F-Datei
+speichert. Es dient dazu, die Aufnahme zu erkennen. Die Wirkung der Konvertierungsoptionen zeigt es
+nicht.</p>
+<p>Vorschaubild und Histogramm werden im Hintergrund gelesen und erscheinen kurz nach den Aufnahmedaten,
+während eines Laufs etwas später. Solange das Histogramm noch fehlt, steht an seiner Stelle
+<span class="ui">wird berechnet …</span>. Lässt sich das Kamerabild nicht lesen, steht an seiner Stelle
+<span class="ui">Vorschaubild nicht lesbar</span>.</p>
+
+<h3 id="large-preview">Großes Vorschaubild</h3>
+<p>Ein Klick auf das Vorschaubild zeigt das Kamerabild groß in einem eigenen Fenster, auch während eines
+Laufs. Es wird höchstens so groß gezeigt, wie es Pixel hat. Solange das Fenster offen ist, können Sie im
+Hauptfenster weiterarbeiten; es zeigt immer die Datei, die dort ausgewählt ist.</p>
+<ul>
+  <li>Die Pfeile unter dem Bild und die Pfeiltasten nach links und nach rechts wählen die vorherige und die
+    nächste Datei der Liste. Dazwischen steht, die wievielte Datei Sie sehen.</li>
+  <li><span class="ui">Einpassen</span> zeigt das ganze Bild, <span class="ui">100&nbsp;%</span> jedes Pixel einzeln,
+    zum Beispiel um die Schärfe zu beurteilen. Den sichtbaren Ausschnitt verschieben Sie, indem Sie das Bild mit
+    der Maus ziehen, oder mit <kbd>Strg</kbd> und den Pfeiltasten.</li>
+  <li><kbd>Esc</kbd> schließt das Fenster.</li>
+</ul>
+
+<h2 id="histogram">Histogramm</h2>
+<p>Das Histogramm zeigt, wie die Helligkeiten der Aufnahme verteilt sind: die graue Fläche die Helligkeit, die
+Linien Rot, Grün und Blau. Links liegen die dunklen, rechts die hellen Töne; jede Blende ist gleich breit. Die
+senkrechte Linie zeigt, ab welcher Helligkeit das Kamerabild weiß ist. Es reicht von 8 Blenden darunter bis 3
+Blenden darüber; dunklere und hellere Werte werden nicht gezeichnet.</p>
+<p>Berechnet wird es aus den Rohdaten, nicht aus dem Kamerabild. Deshalb zeigt es auch die Zeichnung in den
+Lichtern, die im Kamerabild schon weiß sind und die Sie im DNG noch zurückholen können. Von den
+Konvertierungsoptionen hängt es nicht ab.</p>
+<p><span class="ui">Sensor gesättigt</span> nennt den Anteil der Pixel, bei denen mindestens eine Schicht des
+Sensors an ihrer Grenze ist. Dort ist die Zeichnung ganz oder zum Teil verloren.</p>
+<p>Lässt sich das Histogramm nicht berechnen, steht an seiner Stelle <span class="ui">Histogramm nicht
+berechenbar</span>. Eine solche Datei lässt sich in der Regel auch nicht konvertieren.</p>
+
+<h2 id="start">Einen Lauf starten</h2>
+<p><span class="ui">Alle konvertieren</span> konvertiert alle Dateien der Liste mit den eingestellten
+Konvertierungsoptionen. Mehrere Dateien werden gleichzeitig konvertiert; ihre Anzahl ergibt sich
+automatisch aus der Anzahl der Prozessoren und dem freien Arbeitsspeicher des Computers.</p>
+<p><span class="ui">Auswahl konvertieren</span> konvertiert nur die Dateien, die in der Liste ausgewählt sind.
+Die übrigen Dateien behalten ihr Ergebnis.</p>
+<p>Während eines Laufs</p>
+<ul>
+  <li>lassen sich die Dateiliste und die Konvertierungsoptionen nicht ändern;</li>
+  <li>steht <span class="ui">Abbrechen</span> zur Verfügung;</li>
+  <li>zeigt die Fortschrittsanzeige, wie viele Dateien fertig sind, und einen Fortschrittsbalken. Der Fortschritt
+    innerhalb der Dateien, die gerade konvertiert werden, zählt im Balken mit;</li>
+  <li>steht daneben, wie lange der Lauf ungefähr noch dauert, sobald die erste Datei konvertiert ist. Das ist eine
+    Schätzung aus der bisherigen Dauer;</li>
+  <li>zeigt die Spalte <span class="ui">Ergebnis</span> für jede Datei <span class="ui">Wartet</span>, dann
+    <span class="ui">Wird konvertiert …</span> und zuletzt ihr Ergebnis mit der Ursache oder den Hinweisen
+    (siehe <a href="results.html">Ergebnisse, Ursachen und Hinweise</a>). Das Symbol davor zeigt den Zustand auf
+    einen Blick;</li>
+  <li>zeigt auch das Symbol der Anwendung in der Taskleiste den Fortschritt. Arbeiten Sie in einem anderen Fenster,
+    macht es auf das Ende des Laufs aufmerksam.</li>
+</ul>
+<p>Eine Datei, die fehlschlägt, hält den Lauf nicht an und beeinflusst die anderen Dateien nicht. Eine
+DNG-Datei erscheint erst dann unter ihrem Namen, wenn sie vollständig geschrieben ist.</p>
+<p>Am Ende des Laufs zeigt das Hauptfenster, wie viele Dateien dieses Laufs jedes der vier Ergebnisse haben. Ein eigenes
+Protokollfenster oder eine Protokolldatei gibt es nicht: Die Ergebnisse stehen in der Dateiliste.</p>
+
+<h2 id="retry">Fehlgeschlagene und abgebrochene Dateien wiederholen</h2>
+<p><span class="ui">Erneut versuchen</span> konvertiert alle Dateien der Liste noch einmal, die das Ergebnis
+<span class="ui">Fehlgeschlagen</span> oder <span class="ui">Abgebrochen</span> haben. Die Dateien, die schon
+konvertiert sind, werden nicht noch einmal konvertiert. Es gelten die Konvertierungsoptionen, die jetzt
+eingestellt sind; beheben Sie die Ursache also zuerst
+(siehe <a href="results.html#causes">Ursachen</a>).</p>
+
+<h2 id="explorer">Die DNG-Dateien finden</h2>
+<ul>
+  <li><span class="ui">DNG zeigen</span> öffnet den Explorer in dem Ordner, in dem die DNG-Datei der
+    ausgewählten Datei liegt, und markiert sie dort. Das geht bei Dateien mit dem Ergebnis
+    <span class="ui">Konvertiert</span> oder <span class="ui">Übersprungen</span>. Sind mehrere Dateien
+    ausgewählt, gilt es für die zuerst ausgewählte. Gibt es die DNG-Datei nicht mehr, öffnet sich nur ihr
+    Ordner.</li>
+  <li>Das Ordnersymbol rechts neben dem Zielordner öffnet den Zielordner.</li>
+</ul>
+<p>Beides geht auch während eines Laufs. Antwortet ein Netzlaufwerk nicht, kann es eine Weile dauern, bis der
+Explorer oder eine Meldung erscheint. Der Mauszeiger zeigt das an; Sie können inzwischen weiterarbeiten.</p>
+
+<h2 id="cancel">Einen Lauf abbrechen</h2>
+<p><span class="ui">Abbrechen</span> oder die Taste <kbd>Esc</kbd> bricht den Lauf ab:</p>
+<ul>
+  <li>Es wird keine weitere Datei begonnen.</li>
+  <li>Laufende Konvertierungen werden beendet, ohne fertig zu werden, und die Dateien, die sie zum Teil
+    geschrieben haben, werden gelöscht.</li>
+  <li>DNG-Dateien, die schon vollständig sind, bleiben erhalten.</li>
+  <li>Die Dateien, die nicht begonnen wurden, und die Dateien, deren Konvertierung beendet wurde, erhalten das
+    Ergebnis <span class="ui">Abgebrochen</span>.</li>
+</ul>
+<p>Mit der Regel <span class="ui">Überschreiben</span> wird eine vorhandene Zieldatei nur durch eine
+vollständig geschriebene DNG-Datei ersetzt. Eine abgebrochene Konvertierung lässt eine vorhandene Zieldatei
+deshalb unverändert.</p>
+
+<h2 id="interrupted">Wenn der Computer während eines Laufs ausgeschaltet wird</h2>
+<p>Während eines Laufs geht Windows nicht von selbst in den Energiesparmodus; der Bildschirm kann sich weiterhin
+ausschalten. Melden Sie sich während eines Laufs von Windows ab oder fahren Sie es herunter, bricht die Anwendung
+den Lauf ohne Rückfrage ab.</p>
+<p>Nach einem Stromausfall kann eine zum Teil geschriebene Datei im Ordner der DNG-Dateien zurückbleiben. Ihr Name
+besteht aus dem Namen der DNG-Datei, einer langen Reihe von Buchstaben und Ziffern und der Endung
+<code>.tmp</code>, zum Beispiel <code>SDIM0001.dng.0f8c1e5a7b2d4c6e9a3b5d7f1c2e4a6b.tmp</code>. Solche Dateien
+können Sie löschen, wenn keine Konvertierung läuft. Die Anwendung löscht sie nicht selbst.</p>
+
+<h2 id="closing">Die Anwendung während eines Laufs schließen</h2>
+<p>Wenn Sie das Hauptfenster während eines Laufs schließen, fragt die Anwendung: <span class="ui">Eine
+Konvertierung läuft. Soll sie abgebrochen und die Anwendung geschlossen werden?</span></p>
+<ul>
+  <li><span class="ui">Abbrechen und schließen</span> bricht den Lauf wie <span class="ui">Abbrechen</span> ab, und
+    danach schließt sich die Anwendung.</li>
+  <li><span class="ui">Weiter konvertieren</span> setzt den Lauf fort, und das Fenster bleibt offen.</li>
+</ul>
+
+<h2 id="keyboard">Bedienung mit der Tastatur</h2>
+<table>
+  <thead>
+    <tr><th>Taste</th><th>Wirkung</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><kbd>Strg</kbd>+<kbd>O</kbd></td><td>Dateien hinzufügen</td></tr>
+    <tr><td><kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>O</kbd></td><td>Ordner hinzufügen</td></tr>
+    <tr><td><kbd>Entf</kbd></td><td>Die in der Liste ausgewählten Dateien aus der Liste entfernen</td></tr>
+    <tr><td><kbd>Esc</kbd></td><td>Den Lauf oder die Suche nach Dateien abbrechen</td></tr>
+    <tr><td><kbd>F1</kbd></td><td>Diese Hilfe öffnen</td></tr>
+    <tr><td><kbd>Alt</kbd></td><td>Die Buchstaben der Befehle und Optionen unterstreichen. Mit <kbd>Alt</kbd> und dem
+      Buchstaben rufen Sie den Befehl auf oder ändern die Option.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="language">Sprache</h2>
+<p>Die Schaltfläche mit der Weltkugel unten rechts zeigt die Sprache. Ein Klick darauf öffnet die Auswahl
+<span class="ui">Deutsch</span> und <span class="ui">English</span>. Die Wahl wird gespeichert und gilt ab dem nächsten Start der Anwendung;
+die Anwendung weist darauf hin: <span class="ui">Die neue Sprache gilt ab dem nächsten Start der
+Anwendung.</span></p>
+<p>Solange Sie keine Sprache gewählt haben, verwendet die Anwendung Deutsch, wenn die Anzeigesprache von
+Windows Deutsch ist, und sonst Englisch.</p>
+<p>Ergebnisse, Ursachen und Hinweise erscheinen in der Sprache der Oberfläche. Auf manche Ursachen folgt die
+Meldung von Windows; sie ist in der Sprache von Windows
+(siehe <a href="results.html#causes">Ursachen</a>).</p>
+
+<h2 id="help">Hilfe</h2>
+<p><span class="ui">Hilfe</span> öffnet diese Seiten in Ihrem Standardbrowser, in der Sprache der
+Oberfläche. Die Seiten werden mit der Anwendung installiert und brauchen keinen Zugang zum Internet.</p>
+
+<h2 id="settings">Einstellungen</h2>
+<p>Die Anwendung speichert alle Konvertierungsoptionen samt Zielordner sowie die Sprache. Sie werden bei
+jeder Änderung gespeichert und beim Start der Anwendung gelesen. Beim Schließen merkt sie sich auch Größe und
+Platz des Hauptfensters. Die Dateiliste wird nicht gespeichert.</p>
+<p>Haben Sie die Anwendung mehrmals geöffnet, behält jedes Fenster seine Optionen, bis Sie es schließen. Gespeichert
+wird nur die Option, die Sie ändern; so machen die Fenster ihre Änderungen nicht gegenseitig rückgängig.</p>
+<p>Die Einstellungen stehen in der Datei</p>
+<p><code>%AppData%\Merrill Converter\settings.json</code></p>
+<p><code>%AppData%</code> steht für den Ordner <code>AppData\Roaming</code> Ihres Windows-Benutzerkontos. Um
+den Ordner der Einstellungen zu öffnen, geben Sie <code>%AppData%\Merrill Converter</code> in die
+Adressleiste des Datei-Explorers ein.</p>
+<ul>
+  <li>Fehlt die Datei mit den Einstellungen oder lässt sie sich nicht lesen, startet die Anwendung mit den
+    Werten einer Neuinstallation (siehe <a href="options.html#fresh">Konvertierungsoptionen</a>). Zu den Optionen
+    einer Neuinstallation kehren Sie mit <span class="ui">Standard</span> über den Optionen zurück.</li>
+  <li>Die Installation einer neueren Version und die Deinstallation ändern und löschen die Datei mit den
+    Einstellungen nicht (siehe <a href="installation.html">Installation</a>).</li>
+</ul>
+
+<h2 id="messages">Meldungen des Hauptfensters</h2>
+<p>In den folgenden Fällen zeigt das Hauptfenster eine kurze Meldung; die Anwendung läuft danach normal
+weiter. Auf die ersten beiden Meldungen folgen ein Doppelpunkt und die Meldung von Windows, in der Sprache von
+Windows.</p>
+<table>
+  <thead>
+    <tr><th>Meldung</th><th>Bedeutung</th><th>Was Sie tun können</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span class="ui">Die Einstellungen können nicht gespeichert werden</span></td>
+      <td>Eine geänderte Einstellung ließ sich nicht in die Datei mit den Einstellungen schreiben. Sie gilt
+        trotzdem, bis Sie die Anwendung schließen. Die Meldung erscheint für dieselbe Ursache nur einmal.</td>
+      <td>Prüfen Sie, ob auf dem Laufwerk Platz ist und ob Sie in den Ordner
+        <code>%AppData%\Merrill Converter</code> schreiben dürfen (siehe <a href="#settings">Einstellungen</a>).
+        Sonst stellen Sie die Einstellung beim nächsten Start erneut ein.</td>
+    </tr>
+    <tr>
+      <td><span class="ui">Der Ordner „…“ kann nicht gelesen werden</span></td>
+      <td>Ein Ordner, den Sie hinzufügen wollten, existiert nicht mehr oder Sie dürfen ihn nicht lesen. Aus
+        diesem Ordner wird nichts hinzugefügt; andere Dateien und Ordner, die Sie zugleich in das Fenster gezogen
+        haben, werden aufgenommen.</td>
+      <td>Prüfen Sie, ob der Ordner noch vorhanden ist und ob Sie Zugriff darauf haben, und fügen Sie ihn noch
+        einmal hinzu.</td>
+    </tr>
+    <tr>
+      <td><span class="ui">„…“ wurde nicht gefunden, oder das Laufwerk antwortet nicht.</span></td>
+      <td>Sie haben eine Datei oder einen Ordner in das Fenster gezogen, die oder den Windows nicht findet, zum
+        Beispiel weil ein Netzlaufwerk nicht verbunden ist. Daraus wird nichts hinzugefügt; andere Dateien und
+        Ordner, die Sie zugleich in das Fenster gezogen haben, werden aufgenommen.</td>
+      <td>Prüfen Sie, ob das Laufwerk verbunden und die Datei oder der Ordner noch vorhanden ist, und fügen Sie
+        sie oder ihn noch einmal hinzu.</td>
+    </tr>
+    <tr>
+      <td><span class="ui">Aus … Pfaden wurde nichts hinzugefügt:</span></td>
+      <td>Aus mehreren Dateien und Ordnern, die Sie zugleich hinzufügen wollten, ließ sich nichts hinzufügen. Darunter
+        steht jeder Pfad mit seinem Grund, bei vielen nur die ersten.</td>
+      <td>Wie bei den beiden Meldungen darüber.</td>
+    </tr>
+    <tr>
+      <td><span class="ui">Die Hilfeseite kann nicht geöffnet werden</span></td>
+      <td>Die Hilfeseite fehlt oder auf dem Computer ist kein Programm für HTML-Seiten eingerichtet. Die
+        Meldung nennt den Pfad der Seite.</td>
+      <td>Öffnen Sie die genannte Datei selbst in einem Browser. Fehlt sie, installieren Sie die Anwendung
+        erneut (siehe <a href="installation.html">Installation</a>).</td>
+    </tr>
+    <tr>
+      <td><span class="ui">Der Ordner „…“ ist nicht vorhanden.</span></td>
+      <td>Der Zielordner oder der Ordner der DNG-Datei, den Sie öffnen wollten, existiert nicht oder ist nicht
+        erreichbar.</td>
+      <td>Ein neuer Zielordner entsteht erst beim ersten Lauf. Prüfen Sie sonst, ob das Laufwerk angeschlossen
+        ist und ob der Ordner verschoben oder gelöscht wurde.</td>
+    </tr>
+    <tr>
+      <td><span class="ui">Windows kann „…“ nicht im Explorer anzeigen.</span></td>
+      <td>Windows konnte den Explorer nicht öffnen. Die Meldung nennt die Datei oder den Ordner.</td>
+      <td>Öffnen Sie den Ordner selbst im Explorer.</td>
+    </tr>
+  </tbody>
+</table>
+</main>
+<footer>
+  <p>Hilfe zum Merrill Converter · <a href="about.html">Lizenz und Herkunft</a></p>
+</footer>
+</body>
+</html>

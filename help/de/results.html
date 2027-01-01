@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Ergebnisse, Ursachen und Hinweise – Hilfe zum Merrill Converter</title>
+<link rel="stylesheet" href="../help.css">
+</head>
+<body>
+<header class="page-head">
+  <a class="brand" href="index.html">
+    <img src="logo.svg" alt="Logo des Merrill Converter" width="56" height="56">
+    <span><span class="brand-name">Merrill Converter</span><span class="brand-sub">Hilfe</span></span>
+  </a>
+  <p class="language-switch"><a href="../en/results.html" hreflang="en" lang="en">English</a></p>
+</header>
+<nav aria-label="Seiten der Hilfe">
+  <ul>
+    <li><a href="index.html">Übersicht</a></li>
+    <li><a href="operation.html">Bedienung</a></li>
+    <li><a href="options.html">Konvertierungsoptionen</a></li>
+    <li><a href="results.html" aria-current="page">Ergebnisse, Ursachen und Hinweise</a></li>
+    <li><a href="installation.html">Installation</a></li>
+    <li><a href="foveon.html">Foveon-Sensor</a></li>
+    <li><a href="about.html">Über</a></li>
+  </ul>
+</nav>
+<main>
+<h1>Ergebnisse, Ursachen und Hinweise</h1>
+
+<p>In einem Lauf erhält jede Datei genau ein Ergebnis; es steht in der Spalte <span class="ui">Ergebnis</span>
+der Dateiliste. Zum Ergebnis <span class="ui">Fehlgeschlagen</span> gehört eine Ursache, die sagt, warum. Ein
+Ergebnis kann außerdem Hinweise tragen; ein Hinweis sagt, dass ein Verarbeitungsschritt weggelassen wurde. Am
+Ende des Laufs zeigt das Hauptfenster, wie viele Dateien dieses Laufs jedes der vier Ergebnisse haben.</p>
+
+<h2 id="results">Ergebnisse</h2>
+<table>
+  <thead>
+    <tr><th>Ergebnis</th><th>Bedeutung</th><th>Was Sie tun können</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span class="ui">Konvertiert</span></td>
+      <td>Die DNG-Datei ist vollständig geschrieben.</td>
+      <td>Nichts. Trägt das Ergebnis einen Hinweis, siehe <a href="#notes">Hinweise</a>.</td>
+    </tr>
+    <tr>
+      <td><span class="ui">Übersprungen (Zieldatei vorhanden)</span></td>
+      <td>Die DNG-Datei ist schon vorhanden, und die Regel unter <span class="ui">Wenn die Zieldatei vorhanden
+        ist</span> lautet <span class="ui">Überspringen</span>. Es wird nichts geschrieben; die vorhandene Datei
+        bleibt unverändert. Die Dateiliste zeigt kurz <span class="ui">Übersprungen: DNG in …</span> und den Ordner,
+        in dem sie liegt; das vollständige Ergebnis mit dem ganzen Pfad sehen Sie,
+        wenn Sie den Mauszeiger darauf halten. Das geschieht auch, wenn eine Datei weiter oben in der Dateiliste im selben Lauf
+        dieselbe Zieldatei hat.</td>
+      <td>Prüfen Sie, ob der richtige Zielordner eingestellt ist. Um die Datei trotzdem zu konvertieren, wählen
+        Sie <span class="ui">Überschreiben</span> oder
+        <span class="ui">Nummer an den Namen anhängen</span>, wählen die Datei in der Liste aus und klicken auf
+        <span class="ui">Auswahl konvertieren</span> (siehe <a href="options.html#existing-target-file">Wenn die Zieldatei vorhanden ist</a>).</td>
+    </tr>
+    <tr>
+      <td><span class="ui">Abgebrochen</span></td>
+      <td>Der Lauf wurde abgebrochen, bevor die Datei fertig war oder bevor sie begonnen wurde. Es bleibt keine
+        zum Teil geschriebene Datei zurück.</td>
+      <td>Konvertieren Sie die Datei mit <span class="ui">Erneut versuchen</span> in einem neuen Lauf
+        (siehe <a href="operation.html#retry">Bedienung</a>).</td>
+    </tr>
+    <tr>
+      <td><span class="ui">Fehlgeschlagen</span></td>
+      <td>Die Datei ließ sich nicht konvertieren; die Ursache sagt, warum. Es bleibt keine zum Teil
+        geschriebene Datei zurück. Die anderen Dateien des Laufs sind nicht betroffen.</td>
+      <td>Siehe <a href="#causes">Ursachen</a>.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="causes">Ursachen</h2>
+<p>Auf drei Ursachen können ein Doppelpunkt und eine Meldung folgen: auf <span class="ui">DNG-Datei kann
+nicht geschrieben werden</span> und <span class="ui">Quelldatei kann nicht geöffnet oder gelesen
+werden</span> die Meldung von Windows, auf <span class="ui">Unerwarteter Fehler</span> die Meldung des
+Fehlers. Die Meldung von Windows ist in der Sprache von Windows, zum Beispiel „DNG-Datei kann nicht
+geschrieben werden: Auf dem Datenträger ist nicht genügend Speicherplatz vorhanden.“</p>
+<table>
+  <thead>
+    <tr><th>Ursache</th><th>Bedeutung</th><th>Was Sie tun können</th></tr>
+  </thead>
+  <tbody>
+    <tr id="cause-not-an-x3f-file">
+      <td><span class="ui">Keine X3F-Datei</span></td>
+      <td>Die Datei hat die Endung <code>.x3f</code>, beginnt aber nicht so, wie eine X3F-Datei beginnt.</td>
+      <td>Die Datei ist beschädigt, oder es ist eine Datei anderer Art mit der Endung <code>.x3f</code>.
+        Kopieren Sie sie noch einmal von der Speicherkarte oder aus Ihrer Sicherung.</td>
+    </tr>
+    <tr id="cause-camera-not-supported">
+      <td><span class="ui">Kamera nicht unterstützt</span></td>
+      <td>Die X3F-Datei stammt von einer Kamera, die der Merrill Converter nicht unterstützt: von einer
+        Quattro-Kamera oder von einer Kamera, die ihre Daten in einem anderen Format speichert als die
+        Merrill-Kameras.</td>
+      <td>Die Datei lässt sich mit dem Merrill Converter nicht konvertieren.</td>
+    </tr>
+    <tr id="cause-file-header-missing">
+      <td><span class="ui">Dateikopf fehlt oder ist nicht lesbar</span></td>
+      <td>Der Anfang der Datei oder ihr Inhaltsverzeichnis fehlt oder lässt sich nicht interpretieren, zum
+        Beispiel bei einer Datei, die abgeschnitten ist, weil sie nicht vollständig kopiert wurde.</td>
+      <td rowspan="3">Die Datei ist beschädigt oder unvollständig. Kopieren Sie sie noch einmal von der
+        Speicherkarte oder aus Ihrer Sicherung, fügen Sie die Kopie hinzu und konvertieren Sie sie
+        erneut.</td>
+    </tr>
+    <tr id="cause-camera-data-missing">
+      <td><span class="ui">Kameradaten fehlen oder sind nicht lesbar</span></td>
+      <td>Der Block mit den Kalibrierwerten und Aufnahmewerten, den die Kamera in der Datei speichert, fehlt
+        oder lässt sich nicht interpretieren.</td>
+    </tr>
+    <tr id="cause-raw-image-missing">
+      <td><span class="ui">Rohbild fehlt oder ist nicht lesbar</span></td>
+      <td>Die Datei enthält kein Rohbild, oder das Rohbild lässt sich nicht dekodieren.</td>
+    </tr>
+    <tr id="cause-black-level-areas-missing">
+      <td><span class="ui">Bereiche für den Schwarzwert fehlen oder sind nicht lesbar</span></td>
+      <td>Die Kameradaten nennen die abgedeckten Randbereiche des Sensors nicht, in denen der Schwarzwert
+        gemessen wird.</td>
+      <td rowspan="6">Jede Konvertierung braucht diese Werte der Kameradaten. Die Datei ist wahrscheinlich
+        beschädigt: Kopieren Sie sie noch einmal von der Speicherkarte oder aus Ihrer Sicherung. Bleibt die
+        Ursache bestehen, lässt sich die Datei nicht konvertieren.</td>
+    </tr>
+    <tr id="cause-white-level-missing">
+      <td><span class="ui">Weißwert fehlt oder ist nicht lesbar</span></td>
+      <td>Die Kameradaten enthalten nicht den Weißwert, also den Wert, bei dem der Sensor gesättigt ist.</td>
+    </tr>
+    <tr id="cause-active-area-missing">
+      <td><span class="ui">Aktiver Bildbereich fehlt oder ist nicht lesbar</span></td>
+      <td>Die Kameradaten geben nicht an, welcher Teil des gespeicherten Bildes das Bild ist.</td>
+    </tr>
+    <tr id="cause-white-balance-gains-missing">
+      <td><span class="ui">Weißabgleichsfaktoren der Aufnahme fehlen oder sind nicht lesbar</span></td>
+      <td>Die Kameradaten enthalten die Weißabgleichsfaktoren für die Weißabgleich-Einstellung der Aufnahme
+        nicht.</td>
+    </tr>
+    <tr id="cause-overcast-gains-missing">
+      <td><span class="ui">Weißabgleichsfaktoren für „Bewölkt“ fehlen oder sind nicht lesbar</span></td>
+      <td>Das Farbprofil des DNG braucht die Weißabgleichsfaktoren für die Einstellung „Bewölkt“; die
+        Kameradaten enthalten sie nicht.</td>
+    </tr>
+    <tr id="cause-color-matrix-missing">
+      <td><span class="ui">Farbmatrix fehlt oder ist nicht lesbar</span></td>
+      <td>Die Kameradaten enthalten die Farbmatrix für die Weißabgleich-Einstellung der Aufnahme nicht.</td>
+    </tr>
+    <tr id="cause-write-failed">
+      <td><span class="ui">DNG-Datei kann nicht geschrieben werden</span></td>
+      <td>Die DNG-Datei ließ sich nicht schreiben, zum Beispiel weil der Zielordner nicht beschreibbar oder der
+        Datenträger voll ist. Es bleibt keine zum Teil geschriebene Datei zurück.</td>
+      <td>Schaffen Sie Platz auf dem Laufwerk, sorgen Sie dafür, dass Sie in den Ordner schreiben dürfen, oder
+        wählen Sie einen anderen Zielordner. Konvertieren Sie die Datei dann
+        erneut.</td>
+    </tr>
+    <tr id="cause-source-file-not-readable">
+      <td><span class="ui">Quelldatei kann nicht geöffnet oder gelesen werden</span></td>
+      <td>Die X3F-Datei ließ sich nicht öffnen oder lesen, zum Beispiel weil es sie nicht mehr gibt, weil der
+        Zugriff verweigert wird oder wegen eines Lesefehlers.</td>
+      <td>Prüfen Sie, ob die Datei noch an ihrem Platz ist und ob das Laufwerk oder die Speicherkarte
+        angeschlossen ist. Haben Sie die Datei verschoben, fügen Sie sie von ihrem neuen Platz aus erneut hinzu.
+        Bei einem Lesefehler kopieren Sie die Datei noch einmal aus Ihrer Sicherung.</td>
+    </tr>
+    <tr id="cause-unexpected-error">
+      <td><span class="ui">Unerwarteter Fehler</span></td>
+      <td>Es ist ein Fehler aufgetreten, mit dem die Anwendung nicht rechnet. Die Meldung des Fehlers folgt
+        auf die Ursache.</td>
+      <td>Konvertieren Sie die Datei erneut. Tritt der Fehler wieder auf, lässt sich die Datei mit dieser
+        Version des Merrill Converter nicht konvertieren.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="notes">Hinweise</h2>
+<p>Ein Hinweis sagt, dass ein Verarbeitungsschritt weggelassen wurde, weil der Datei die Kameradaten fehlen,
+die nur dieser Schritt braucht. Der Rest der Konvertierung wird ausgeführt.</p>
+<table>
+  <thead>
+    <tr><th>Hinweis</th><th>Bedeutung</th><th>Was Sie tun können</th></tr>
+  </thead>
+  <tbody>
+    <tr id="note-border-correction-not-available">
+      <td><span class="ui">Randkorrektur nicht verfügbar</span></td>
+      <td>Die Kameradaten enthalten keine vollständigen Tabellen für die Randkorrektur oder keinen Blendenwert,
+        um sie auszuwählen, oder es fehlen Tabellen für die Blende und die Entfernung der Aufnahme. Das DNG enthält keine Korrekturtabelle; Abdunklung und Farbstich zu den
+        Bildrändern hin bleiben unkorrigiert. Die Entsättigung dunkler Töne und die der Lichter arbeiten ohne
+        die Randkorrektur.</td>
+      <td>Korrigieren Sie die Bildränder bei Bedarf in Ihrem Raw-Konverter.</td>
+    </tr>
+    <tr id="note-additional-border-correction-not-available">
+      <td><span class="ui">Zusätzliche Randkorrektur nicht verfügbar</span></td>
+      <td>Die Option <span class="ui">Randabdunklung zusätzlich ausgleichen</span> ist eingeschaltet, aber die Datei
+        enthält den Wert nicht, den sie braucht. Die Datei wird nur mit der Randkorrektur aus den Tabellen der
+        Kamera konvertiert und gilt als konvertiert.</td>
+      <td>Nichts. Der Hinweis dient nur Ihrer Information
+        (siehe <a href="options.html#additional-border-correction">Randabdunklung zusätzlich ausgleichen</a>).</td>
+    </tr>
+    <tr id="note-colour-mode-matrix-not-available">
+      <td><span class="ui">Farbmatrix des Farbmodus nicht verfügbar</span></td>
+      <td>Die Option <span class="ui">Farbmatrix des Farbmodus anwenden</span> ist eingeschaltet, aber die Datei enthält
+        die Matrix für ihren Farbmodus nicht. Das DNG öffnet sich wie bei ausgeschalteter Option und enthält
+        zwei Farbprofile statt vier.</td>
+      <td>Nichts. Der Hinweis dient nur Ihrer Information
+        (siehe <a href="options.html#colour-mode-matrix">Farbmatrix des Farbmodus anwenden</a>).</td>
+    </tr>
+    <tr id="note-iso-values-not-available">
+      <td><span class="ui">ISO-Werte nicht verfügbar</span></td>
+      <td>Die Kameradaten enthalten die ISO-Werte nicht. Die Datei wird so konvertiert, als wäre sie mit dem
+        Basis-ISO-Wert des Sensors aufgenommen. Die Helligkeit, mit der sich das DNG öffnet, kann deshalb vom
+        Kamerabild abweichen.</td>
+      <td>Korrigieren Sie die Belichtung bei Bedarf in Ihrem Raw-Konverter.</td>
+    </tr>
+  </tbody>
+</table>
+</main>
+<footer>
+  <p>Hilfe zum Merrill Converter · <a href="about.html">Lizenz und Herkunft</a></p>
+</footer>
+</body>
+</html>

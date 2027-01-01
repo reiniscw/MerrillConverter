@@ -1,0 +1,71 @@
+<Project Sdk="WixToolset.Sdk/5.0.2">
+
+  <!--
+    The MSI package of the Merrill Converter (WP-8.1, WP-8.2), built with the
+    WiX Toolset 5.0.2 (OP-127). It is not part of the solution, because it
+    needs the published application. Build it from the repository root with
+
+      dotnet build installer/MerrillConverter.Installer.wixproj -c Release
+
+    The build first publishes the application self-contained for win-x64
+    (target PublishApplication below, WP-7.2) and then builds
+    artifacts/installer/MerrillConverter-<version>-x64.msi. The version is the
+    one of Directory.Build.props; a package with another version, for the
+    tests of the update, is built with the property Version, for example
+    -p:Version=0.6.0.
+  -->
+
+  <PropertyGroup>
+    <OutputName>MerrillConverter-$(Version)-x64</OutputName>
+    <InstallerPlatform>x64</InstallerPlatform>
+    <OutputPath>$(ArtifactsDir)installer\</OutputPath>
+    <!-- Every version has its own intermediate folder. -->
+    <IntermediateOutputPath>$(BaseIntermediateOutputPath)$(Configuration.ToLowerInvariant())_$(Version)\</IntermediateOutputPath>
+
+    <!-- The published application: the folder that the publish command of
+         the README writes (dotnet publish with the artifacts output). -->
+    <AppProject>$(MSBuildThisFileDirectory)..\src\MerrillConverter.App\MerrillConverter.App.csproj</AppProject>
+    <AppPublishDir>$(ArtifactsDir)publish\MerrillConverter.App\release_win-x64\</AppPublishDir>
+    <RepositoryRoot>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)..'))</RepositoryRoot>
+
+    <!-- Text of the licence page, written by the target WriteLicenceText. -->
+    <LicenceText>$([System.IO.Path]::GetFullPath('$([System.IO.Path]::Combine('$(MSBuildThisFileDirectory)', '$(IntermediateOutputPath)', 'licence.rtf'))'))</LicenceText>
+
+    <DefineConstants>ProductVersion=$(Version);AppPublishDir=$(AppPublishDir);RepositoryRoot=$(RepositoryRoot);LicenceText=$(LicenceText)</DefineConstants>
+
+    <!--
+      ICE57 reports the shortcut components as mixing per-user data
+      (ProgramMenuFolder, DesktopFolder) with a key path under HKMU. In a
+      package for both scopes both follow the chosen scope together, so the
+      report does not apply. ICE27 reports FindRelatedProducts behind the
+      dialogs in the InstallUISequence, which is intended (see Package.wxs).
+      Both as in the trial of WP-0.11.
+    -->
+    <SuppressIces>ICE57;ICE27</SuppressIces>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="WixToolset.UI.wixext" Version="5.0.2" />
+  </ItemGroup>
+
+  <!--
+    Publishes the application for win-x64 together with the .NET runtime
+    (self-contained, SRS-INS-006) into AppPublishDir, which is emptied first so
+    that the package contains nothing of an earlier publish.
+  -->
+  <Target Name="PublishApplication" BeforeTargets="BeforeBuild">
+    <PropertyGroup>
+      <_DotnetHost>$(DOTNET_HOST_PATH)</_DotnetHost>
+      <_DotnetHost Condition="'$(_DotnetHost)' == ''">dotnet</_DotnetHost>
+    </PropertyGroup>
+    <RemoveDir Directories="$(AppPublishDir)" />
+    <Exec Command="&quot;$(_DotnetHost)&quot; publish &quot;$(AppProject)&quot; -c Release -r win-x64 --self-contained --artifacts-path &quot;$(ArtifactsDir.TrimEnd('\'))&quot; -p:Version=$(Version) -nologo" />
+    <Error Condition="!Exists('$(AppPublishDir)MerrillConverter.exe')" Text="The published application was not found in $(AppPublishDir)." />
+  </Target>
+
+  <!-- Writes the text of the licence page from the third-party notices and the notice on warranty and liability (SRS-INS-015). -->
+  <Target Name="WriteLicenceText" BeforeTargets="BeforeBuild">
+    <Exec Command="powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File &quot;$(MSBuildThisFileDirectory)New-LicenceText.ps1&quot; -NoticesFile &quot;$(RepositoryRoot)THIRD-PARTY-NOTICES.txt&quot; -DisclaimerFile &quot;$(RepositoryRoot)DISCLAIMER.txt&quot; -OutputFile &quot;$(LicenceText)&quot;" />
+  </Target>
+
+</Project>

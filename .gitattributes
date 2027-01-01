@@ -1,0 +1,3 @@
+# Raw image files are never converted or compared as text.
+*.X3F binary
+*.x3f binary

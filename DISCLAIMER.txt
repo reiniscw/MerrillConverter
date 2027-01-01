@@ -1,0 +1,32 @@
+Merrill Converter - warranty and liability
+==========================================
+
+The Merrill Converter is provided free of charge as open source software. It
+was developed, checked and tested to the best of the author's knowledge and
+belief. Nevertheless, errors cannot be excluded. This statement is not a
+guarantee and does not assure any quality or characteristic of the software.
+
+The software is provided "as is". To the extent permitted by applicable law,
+no warranty is given, neither express nor implied, in particular not that the
+software is free of errors, that its results are correct and complete, or
+that it is fit for a particular purpose.
+
+The software is used at the user's own risk. To the extent permitted by
+applicable law, the author and the other contributors are not liable for
+damages that arise from the use of the software or from the impossibility of
+using it. This applies in particular to the loss of or damage to files, to
+faulty results of the conversion, to lost profit and to other consequential
+damages.
+
+These exclusions do not apply where liability is mandatory by law, in
+particular for damage caused intentionally or by gross negligence, for injury
+to life, body or health, for defects that were concealed fraudulently, and
+under the law on product liability.
+
+Users should keep a backup of their original files (X3F) and check the
+converted files before they delete an original or rely on the results.
+
+This notice explains sections 7 and 8 of the Apache License, Version 2.0
+(file LICENSE). It does not change that licence and does not restrict the
+rights granted by it. If a provision of this notice is invalid, the other
+provisions remain in effect.

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Merrill Converter Help</title>
+<link rel="stylesheet" href="../help.css">
+</head>
+<body>
+<header class="page-head">
+  <a class="brand" href="index.html">
+    <img src="logo.svg" alt="Logo of the Merrill Converter" width="56" height="56">
+    <span><span class="brand-name">Merrill Converter</span><span class="brand-sub">Help</span></span>
+  </a>
+  <p class="language-switch"><a href="../de/index.html" hreflang="de" lang="de">Deutsch</a></p>
+</header>
+<nav aria-label="Help pages">
+  <ul>
+    <li><a href="index.html" aria-current="page">Overview</a></li>
+    <li><a href="operation.html">Operation</a></li>
+    <li><a href="options.html">Conversion options</a></li>
+    <li><a href="results.html">Results, causes and notes</a></li>
+    <li><a href="installation.html">Installation</a></li>
+    <li><a href="foveon.html">Foveon sensor</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+</nav>
+<main>
+<h1>Merrill Converter Help</h1>
+
+<p>The Merrill Converter converts the raw files (X3F) of the Sigma cameras DP1&nbsp;Merrill,
+DP2&nbsp;Merrill, DP3&nbsp;Merrill and SD1&nbsp;Merrill into DNG files that Adobe Lightroom and
+Adobe Photoshop (Camera Raw) can open. It converts many files in one run and does not access the
+internet. Your X3F files are only read; they are never changed.</p>
+
+<div class="benefit">
+  <p class="benefit-title">Straight on to Lightroom and Photoshop</p>
+  <p>Lightroom and Camera Raw, the raw converter of Photoshop, cannot open the X3F files of the Merrill cameras.
+  With the Merrill Converter it works: you open the DNG file <strong>directly in Lightroom and in
+  Photoshop</strong> and edit it there like any other raw file, with white balance, exposure, highlights, shadows
+  and colour profiles. No detour through finished TIFF or JPEG pictures is needed.</p>
+</div>
+
+<h2 id="in-brief">In brief</h2>
+<ol>
+  <li>Add your X3F files to the file list: with <span class="ui">Add files…</span>,
+    with <span class="ui">Add folder…</span> or by dragging files and folders into the main window.</li>
+  <li>Check the <span class="ui">Options</span>, above all the target folder under <span class="ui">Target</span>.</li>
+  <li>Click <span class="ui">Convert all</span>.</li>
+  <li>Read the result of each file in the column <span class="ui">Result</span> of the file list.</li>
+</ol>
+
+<h2 id="contents">Contents</h2>
+<ul>
+  <li><a href="operation.html">Operation</a>: the main window, adding files and folders, starting,
+    cancelling and repeating a run, finding the DNG files, preview, shot data and histogram, language and the place of the settings.</li>
+  <li><a href="options.html">Conversion options</a>: what each of the ten options does, when to switch
+    it on or off, and its value in a fresh installation.</li>
+  <li><a href="results.html">Results, causes and notes</a>: what the result of a file means and what you
+    can do.</li>
+  <li><a href="installation.html">Installation, update and uninstalling</a>: the SmartScreen warning, the
+    scope of the installation, updating and uninstalling.</li>
+  <li><a href="foveon.html">The Foveon sensor of the Merrill cameras</a>: how it measures colours and how it
+    differs from a sensor with a Bayer filter.</li>
+  <li><a href="about.html">About</a>: licence, warranty and liability and the Kalpanika X3F Tools as template.</li>
+</ul>
+
+<h2 id="files">Which files can be converted</h2>
+<ul>
+  <li>The X3F files of the Sigma DP1&nbsp;Merrill, DP2&nbsp;Merrill, DP3&nbsp;Merrill and SD1&nbsp;Merrill.</li>
+  <li>A file is recognised by its data format, not by the name of the camera. Files of the Sigma SD1
+    (without “Merrill”) are converted when they are stored in the same data format, without warranty.</li>
+  <li>Files in the raw resolutions Medium and Low are converted with the same steps as files in full
+    resolution, without warranty.</li>
+  <li>Files of the Quattro cameras are not supported; they get the cause
+    <span class="ui">Camera not supported</span> (see <a href="results.html#causes">Causes</a>).</li>
+</ul>
+
+<h2 id="dng">What the DNG file contains</h2>
+<p>Each X3F file gives one DNG file with the same name and the extension <code>.dng</code>. The DNG file
+contains:</p>
+<ul>
+  <li>The raw image of the whole sensor, compressed without loss. Pixels that the camera lists as defective
+    are replaced by values of their neighbours; pixels that the camera marks as saturated are set to the
+    highest value, so that they count as fully exposed.</li>
+  <li>The border correction of the camera, which corrects the darkening and the colour cast towards the edges
+    of the picture, as a correction table. Lightroom and Camera Raw apply it; the raw data themselves stay
+    uncorrected. A program that ignores the correction table, for example the raw display of Windows, shows
+    the picture without border correction, with greenish edges.</li>
+  <li>Four colour profiles with the white balance of the shot and the tone curve of the camera image, so that
+    the DNG opens about as bright as the camera image. In the raw converter you can choose between them
+    (see <a href="options.html#colour-profiles">Choosing the colour profile</a>).</li>
+  <li>The shot data: capture time, exposure time, aperture, ISO value, exposure program, exposure
+    compensation, metering mode, flash, focal length, the focal length range and largest aperture of the
+    lens, white balance (automatic or manual), make, model and serial number of the camera, the name of the
+    X3F file, and the orientation, so that portrait shots are shown upright. A lens name is not written; the
+    X3F file contains none. Settings of the camera for which the DNG has no field are not written: firmware
+    version, autofocus mode, drive mode, colour mode, the contrast, saturation and sharpness setting, and the
+    sensor temperature. They stay in the X3F file.</li>
+  <li>Two preview images computed from the processed raw data: a small one with at most 256 pixels and a
+    JPEG image with at least 1024 pixels on the long side. The image that the camera stored in the X3F file
+    is not taken over.</li>
+  <li>The name and the version of the Merrill Converter.</li>
+</ul>
+<p class="hint">The <em>camera image</em> is the picture that the camera itself computes from the shot and
+stores in the X3F file. The Merrill Converter aims at a picture comparable to it; the
+<a href="options.html#picture">options for the picture</a> were judged against it.</p>
+</main>
+<footer>
+  <p>Merrill Converter Help · <a href="about.html">Licence and origin</a></p>
+</footer>
+</body>
+</html>

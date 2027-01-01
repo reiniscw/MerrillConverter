@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Konvertierungsoptionen – Hilfe zum Merrill Converter</title>
+<link rel="stylesheet" href="../help.css">
+</head>
+<body>
+<header class="page-head">
+  <a class="brand" href="index.html">
+    <img src="logo.svg" alt="Logo des Merrill Converter" width="56" height="56">
+    <span><span class="brand-name">Merrill Converter</span><span class="brand-sub">Hilfe</span></span>
+  </a>
+  <p class="language-switch"><a href="../en/options.html" hreflang="en" lang="en">English</a></p>
+</header>
+<nav aria-label="Seiten der Hilfe">
+  <ul>
+    <li><a href="index.html">Übersicht</a></li>
+    <li><a href="operation.html">Bedienung</a></li>
+    <li><a href="options.html" aria-current="page">Konvertierungsoptionen</a></li>
+    <li><a href="results.html">Ergebnisse, Ursachen und Hinweise</a></li>
+    <li><a href="installation.html">Installation</a></li>
+    <li><a href="foveon.html">Foveon-Sensor</a></li>
+    <li><a href="about.html">Über</a></li>
+  </ul>
+</nav>
+<main>
+<h1>Konvertierungsoptionen</h1>
+
+<p>Alle zehn Optionen stehen gemeinsam unter <span class="ui">Optionen</span>. Die drei der Gruppe
+<span class="ui">Ziel</span> legen fest, welche Dateien aus einem Ordner aufgenommen werden und wohin die
+DNG-Dateien geschrieben werden. Die anderen sieben in den Gruppen <span class="ui">Rauschen</span>,
+<span class="ui">Farbe</span> und <span class="ui">Rand</span> verändern das Bild in der DNG-Datei. Die Optionen werden gespeichert und sind beim nächsten
+Start wieder eingestellt (siehe <a href="operation.html#settings">Einstellungen</a>). Während eines Laufs
+lassen sie sich nicht ändern. Bleiben Sie mit dem Mauszeiger auf einer Option stehen, erscheint eine kurze
+Erklärung.</p>
+
+<h2 id="fresh">Werte bei einer Neuinstallation</h2>
+<p><span class="ui">Standard</span> über den Optionen setzt alle Optionen auf diese Werte zurück. Nur der
+Zielordner und die Sprache bleiben, wie sie sind.</p>
+<table>
+  <thead>
+    <tr><th>Option</th><th>Wert bei einer Neuinstallation</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><a href="#target-folder">Zielordner</a></td>
+      <td>keiner (<span class="ui">Neben den X3F-Dateien</span>)</td></tr>
+    <tr><td><a href="#existing-target-file"><span class="ui">Wenn die Zieldatei vorhanden ist</span></a></td>
+      <td><span class="ui">Überspringen</span></td></tr>
+    <tr><td><a href="#include-subfolders"><span class="ui">Unterordner einbeziehen</span></a></td><td>aus</td></tr>
+    <tr><td><a href="#colour-noise-reduction"><span class="ui">Farbrauschen mindern</span></a></td><td>ein</td></tr>
+    <tr><td><a href="#luminance-noise-reduction"><span class="ui">auch Helligkeitsrauschen</span></a></td><td>ein</td></tr>
+    <tr><td><a href="#dark-tone-desaturation"><span class="ui">Dunkle Töne entsättigen</span></a></td><td>ein</td></tr>
+    <tr><td><a href="#highlight-desaturation"><span class="ui">Lichter entsättigen</span></a></td><td>aus</td></tr>
+    <tr><td><a href="#additional-border-correction"><span class="ui">Randabdunklung zusätzlich ausgleichen</span></a></td><td>ein</td></tr>
+    <tr><td><a href="#colour-mode-matrix"><span class="ui">Farbmatrix des Farbmodus anwenden</span></a></td><td>aus</td></tr>
+    <tr><td><a href="#blue-tone-adjustment"><span class="ui">Blautöne anpassen</span></a></td><td>ein</td></tr>
+  </tbody>
+</table>
+
+<h2 id="target-folder">Zielordner</h2>
+<p>Die Schaltfläche unter <span class="ui">Ziel</span> zeigt den Zielordner. Ein Klick darauf öffnet einen
+Ordnerdialog, in dem Sie ihn auswählen. Rechts daneben entfernt das Kreuz den Zielordner wieder, und das
+Ordnersymbol zeigt ihn im Explorer.</p>
+<h3 id="without-target-folder">Ohne Zielordner</h3>
+<p>Die Schaltfläche zeigt <span class="ui">Neben den X3F-Dateien</span>. Jede DNG-Datei wird in den Ordner ihrer X3F-Datei geschrieben, auch wenn die Dateien aus
+mehreren Ordnern stammen.</p>
+<h3 id="with-target-folder">Mit Zielordner</h3>
+<ul>
+  <li>Eine Datei, die Sie einzeln hinzugefügt haben, wird direkt in den Zielordner geschrieben.</li>
+  <li>Eine Datei, die Sie mit einem Ordner hinzugefügt haben, wird im Zielordner unter dem Namen des
+    hinzugefügten Ordners abgelegt, gefolgt vom Pfad der Datei innerhalb dieses Ordners. Die Struktur des
+    Ordners und seiner Unterordner entsteht so im Zielordner neu.</li>
+  <li>Ist der hinzugefügte Ordner das Stammverzeichnis eines Laufwerks, zum Beispiel einer Speicherkarte
+    <code>E:\</code>, das keinen Ordnernamen hat, entfällt dieser Teil: Der Pfad der Datei auf dem Laufwerk
+    folgt direkt auf den Zielordner.</li>
+  <li>Ordner, die es noch nicht gibt, werden angelegt, auch der Zielordner selbst.</li>
+</ul>
+<p>Beispiel: Zielordner <code>D:\DNG</code>, der Ordner <code>E:\Fotos\Urlaub</code> hinzugefügt mit
+eingeschalteter Option <span class="ui">Unterordner einbeziehen</span> und eine Datei einzeln
+hinzugefügt:</p>
+<table>
+  <thead>
+    <tr><th>X3F-Datei</th><th>DNG-Datei</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>E:\Fotos\Urlaub\SDIM0001.X3F</code></td><td><code>D:\DNG\Urlaub\SDIM0001.dng</code></td></tr>
+    <tr><td><code>E:\Fotos\Urlaub\Tag 2\SDIM0100.X3F</code></td><td><code>D:\DNG\Urlaub\Tag 2\SDIM0100.dng</code></td></tr>
+    <tr><td><code>E:\Fotos\SDIM0500.X3F</code> (einzeln hinzugefügt)</td><td><code>D:\DNG\SDIM0500.dng</code></td></tr>
+  </tbody>
+</table>
+<p>Die DNG-Datei hat immer den Namen der X3F-Datei mit der Endung <code>.dng</code>.</p>
+<p>Bei einer Neuinstallation ist kein Zielordner eingestellt.</p>
+
+<h2 id="existing-target-file">Wenn die Zieldatei vorhanden ist</h2>
+<p>Diese Regel gilt, wenn die DNG-Datei, die geschrieben werden soll, schon vorhanden ist:</p>
+<ul>
+  <li><span class="ui">Überspringen</span>: Die Datei wird nicht konvertiert und erhält das Ergebnis
+    <span class="ui">Übersprungen</span>; die Dateiliste nennt den Ordner der vorhandenen DNG-Datei. Die vorhandene Datei bleibt unverändert.</li>
+  <li><span class="ui">Überschreiben</span>: Die vorhandene Datei wird durch die neue DNG-Datei ersetzt, und
+    zwar erst dann, wenn die neue DNG-Datei vollständig geschrieben ist.</li>
+  <li><span class="ui">Nummer an den Namen anhängen</span>: Die DNG-Datei wird als
+    <code>Name (n).dng</code> geschrieben, mit der kleinsten Zahl <code>n</code> ab 1, für die es noch keine
+    Datei gibt, zum Beispiel <code>SDIM0128 (1).dng</code> und, wenn es diese schon gibt,
+    <code>SDIM0128 (2).dng</code>.</li>
+</ul>
+<p>Die Regel gilt auch, wenn die DNG-Datei erst während der Konvertierung entsteht, zum Beispiel weil ein
+anderes Programm sie schreibt. Nur mit <span class="ui">Überschreiben</span> wird je eine vorhandene Datei
+ersetzt.</p>
+<p>Mehrere Dateien eines Laufs können dieselbe Zieldatei haben, zum Beispiel zwei gleichnamige Dateien aus
+verschiedenen Ordnern, die Sie bei eingestelltem Zielordner einzeln hinzugefügt haben. Dann wird die Datei,
+die in der Dateiliste zuerst steht, so geschrieben, als gäbe es die anderen nicht; für jede spätere gilt die
+Zieldatei als vorhanden, und die Regel greift. Das Ergebnis hängt nicht davon ab, welche Konvertierung zuerst
+fertig wird.</p>
+<p>Das gilt innerhalb eines Laufs. Konvertieren Sie solche Dateien in getrennten Läufen, zählt die DNG-Datei
+des früheren Laufs als vorhanden. Mit <span class="ui">Überschreiben</span> wird sie ersetzt, obwohl die
+andere Datei in der Liste weiterhin <span class="ui">Konvertiert</span> zeigt.</p>
+<p>Bei einer Neuinstallation gilt die Regel <span class="ui">Überspringen</span>.</p>
+
+<h2 id="include-subfolders">Unterordner einbeziehen</h2>
+<p>Ist die Option eingeschaltet, nimmt das Hinzufügen eines Ordners auch die Dateien aller seiner Unterordner
+auf. Mit Zielordner entstehen die Unterordner dort neu (siehe <a href="#with-target-folder">Mit
+Zielordner</a>). Die Option wirkt in dem Moment, in dem ein Ordner hinzugefügt wird; an den Dateien, die
+schon in der Liste stehen, ändert sie nichts (siehe <a href="operation.html#subfolders">Ordner und
+Unterordner</a>).</p>
+<p>Bei einer Neuinstallation ist die Option ausgeschaltet.</p>
+
+<h2 id="picture">Optionen für das Bild</h2>
+<p>Die folgenden sieben Optionen verändern das Bild in der DNG-Datei. Beurteilt wurden sie, indem Adobes
+Wiedergabe des DNG, wie Lightroom und Camera Raw sie zeigen, mit dem Kamerabild verglichen wurde, also dem
+Bild, das die Kamera selbst berechnet und in der X3F-Datei speichert. Mit den Werten einer Neuinstallation
+kommt das DNG dem Kamerabild nahe.</p>
+<p>Eine Option wirkt auf die Dateien, die nach der Änderung konvertiert werden. Um ihre Wirkung an einer
+schon konvertierten Datei zu sehen, konvertieren Sie die Datei noch einmal, zum Beispiel mit der Regel
+<span class="ui">Überschreiben</span> oder <span class="ui">Nummer an den Namen anhängen</span>.</p>
+
+<h3 id="colour-noise-reduction">Farbrauschen mindern</h3>
+<p><strong>Was sie bewirkt:</strong> Sie glättet das Farbrauschen, die farbigen Sprenkel in gleichmäßigen
+Flächen wie Himmel oder Wasser. Die Helligkeit des Bildes glättet sie nicht; feine Details bleiben erhalten.
+Für das Helligkeitsrauschen gibt es eine eigene Option, die mit dieser zusammenarbeitet
+(siehe <a href="#luminance-noise-reduction">auch Helligkeitsrauschen</a>).</p>
+<p><strong>Was beobachtet wurde:</strong> Ohne Rauschminderung haben Aufnahmen bei ISO 100 etwa so wenig
+Farbrauschen wie das Kamerabild. Bei ISO 400 ist das Farbrauschen 10- bis 40-mal stärker als im Kamerabild;
+gleichmäßige Flächen sind grün und violett gesprenkelt. Mit der Rauschminderung liegt das Farbrauschen bei
+ISO 400 auf dem Niveau des Kamerabildes. Kanten und kleine farbige Details bleiben erhalten; die Farben
+verlaufen nicht. Die Stärke ist fest und hängt nicht vom ISO-Wert der Aufnahme ab. Geprüft wurde sie mit
+Aufnahmen bis ISO 400.</p>
+<p><strong>Wann ausschalten:</strong> wenn Sie das Farbrauschen ganz in Ihrem Raw-Konverter behandeln
+wollen.</p>
+<p><strong>Neuinstallation:</strong> ein.</p>
+
+<h3 id="luminance-noise-reduction">Auch Helligkeitsrauschen mindern</h3>
+<p><strong>Hintergrund:</strong> Der Sensor hat drei Schichten, die unterschiedlich stark rauschen. Nach dem
+Weißabgleich rauscht in dunklen Bildteilen die unterste Schicht am stärksten und die oberste am
+wenigsten.</p>
+<p><strong>Was sie bewirkt:</strong> Sie bildet die Helligkeit jedes Pixels vor allem aus der oberen, ruhigeren
+Schicht statt zu gleichen Teilen aus allen dreien. Jedes Pixel wird für sich berechnet: Nichts wird geglättet,
+und die Auflösung bleibt erhalten. Die Option wirkt nur zusammen mit der
+<a href="#colour-noise-reduction">Farbrauschminderung</a>. Ist diese ausgeschaltet, ist die Option gesperrt;
+sie behält ihren Wert.</p>
+<p><strong>Was beobachtet wurde:</strong> In gleichmäßigen dunklen Flächen war das Helligkeitsrauschen bei allen
+gemessenen Aufnahmen um 11 bis 27&nbsp;% geringer. In mittleren Tönen ist die Wirkung kleiner; in hellen Tönen
+kann das Rauschen geringfügig zunehmen, um höchstens 0,02 von 100 Helligkeitsstufen. Geprüft wurde sie mit
+Aufnahmen bis ISO 400.</p>
+<p><strong>Zu beachten:</strong> Der Schritt verändert die Rohdaten. Wo die Farbrauschminderung die Farbe
+verändert, zum Beispiel an kleinen farbigen Details, kann eine Stelle etwas heller oder dunkler werden.</p>
+<p><strong>Wann ausschalten:</strong> wenn Sie die Helligkeit so behalten wollen, wie sie die Version 0.1.0
+geschrieben hat, oder das Rauschen ganz in Ihrem Raw-Konverter behandeln wollen.</p>
+<p><strong>Neuinstallation:</strong> ein.</p>
+
+<h3 id="dark-tone-desaturation">Dunkle Töne entsättigen</h3>
+<p><strong>Warum:</strong> In dunklen Bildteilen ist das Kamerabild deutlich weniger farbig, als es die
+Rohdaten ergeben; die Kamera nimmt dort Farbe heraus. Das beginnt schon in den dunkleren Mitteltönen, nicht erst in
+den tiefen Schatten. Ohne diesen Schritt zeigt das DNG in dunklen Aufnahmen grünlich-blaue Schatten, wo das
+Kamerabild grau ist. Ein Fehler des Schwarzwerts ist das nicht.</p>
+<p><strong>Was sie bewirkt:</strong> Sie nimmt Farbe aus dunklen Tönen heraus, wie es die Kamera tut: Je
+dunkler eine Stelle, desto mehr Farbe wird herausgenommen; mindestens etwa ein Drittel der Farbe bleibt.
+Wie dunkel eine Stelle ist, wird über eine kleine Fläche um jedes Pixel beurteilt, damit nicht das Rauschen
+einzelner Pixel entscheidet. Die Helligkeit jedes Pixels bleibt unverändert.</p>
+<p><strong>Was beobachtet wurde:</strong> Mit dem Schritt sind Nachtaufnahmen und dunkles Wasser graublau
+wie im Kamerabild statt grünlich-blau. Einzelne Farbtöne können abweichen: Blaue Flächen einer Nachtaufnahme
+waren im Kamerabild violettblau und in Adobes Wiedergabe türkisblau. Abgestimmt wurde der Schritt an 20
+Aufnahmen der DP1&nbsp;Merrill und der DP2&nbsp;Merrill, für Adobes Wiedergabe mit der Tonwertkurve des
+Kamerabildes, die das DNG enthält. Bei der einen geprüften Aufnahme der DP3&nbsp;Merrill passt er; bei der
+einen geprüften Aufnahme der SD1&nbsp;Merrill nimmt er zu wenig Farbe heraus.</p>
+<p><strong>Zu beachten:</strong> Der Schritt verändert die Rohdaten. Die Farbe, die er herausnimmt, ist in der
+DNG-Datei nicht mehr enthalten.</p>
+<p><strong>Wann ausschalten:</strong> wenn Sie alle Farbe behalten wollen, die der Sensor in den Schatten
+aufgezeichnet hat, zum Beispiel um die Farbe der Schatten selbst zu bearbeiten.</p>
+<p><strong>Neuinstallation:</strong> ein.</p>
+
+<h3 id="highlight-desaturation">Lichter entsättigen</h3>
+<p><strong>Warum:</strong> Die Kamera zieht sehr helle Farben zum Weiß hin. Oberhalb von etwa der Hälfte der
+Helligkeit, bei der das Kamerabild weiß wird, ist das Kamerabild umso blasser, je heller eine Stelle ist.
+Ohne diesen Schritt sehen farbige überbelichtete Stellen in Adobes Wiedergabe anders aus: Der Himmel um eine
+untergehende Sonne zum Beispiel zeigt eine harte Kante in kräftigem Orange um eine kleine weiße Sonne statt
+eines großen, weichen weißen Scheins, und helle Flächen, die im Kamerabild weiß sind, sind leicht
+cremefarben. Das DNG behält dort die Farbe, die der Sensor aufgezeichnet hat, und mehr Zeichnung in den
+Lichtern als das Kamerabild: bei ISO 100 etwa eine halbe Blende, bei ISO 400 etwa zweieinhalb Blenden.</p>
+<p><strong>Was sie bewirkt:</strong> Sie zieht sehr helle Farben zum Weiß hin, wie es die Kamera tut. Unter
+etwa 56&nbsp;% der Helligkeit, bei der das Kamerabild weiß wird, bleibt die Farbe; ab etwa 96&nbsp;% ist sie
+verschwunden; dazwischen nimmt sie gleichmäßig ab.</p>
+<p><strong>Was beobachtet wurde:</strong> Mit dem Schritt zeigt der Sonnenuntergang wie im Kamerabild einen
+großen weißen Schein mit weichem Rand, und die helle Fläche ist weiß. Unterschiede bleiben: Der Schein ist
+etwas kleiner und hellgrau, und sein Rand läuft über Rosa nach Orange statt über Gelb. Alle anderen Farben
+bleiben, wie sie sind. Je Datei ändern sich 0 bis 23&nbsp;% der Pixel, bei der Hälfte der Dateien weniger
+als 0,1&nbsp;%. Die Regel ist aus wenigen Aufnahmen abgeleitet.</p>
+<p><strong>Zu beachten:</strong> Der Schritt verändert die Rohdaten. Wo er das Bild weiß macht, enthält das
+DNG keine Farbe mehr, nur noch die Helligkeit. Wenn Sie in Lightroom die Belichtung zurücknehmen oder die
+Lichter zurückholen, erhalten Sie dort Grau statt der Farbe, die der Sensor aufgezeichnet hat. Deshalb ist
+der Schritt bei einer Neuinstallation ausgeschaltet.</p>
+<p><strong>Wann einschalten:</strong> wenn helle, farbige Lichter wie Sonnenuntergänge oder Lampen wie im
+Kamerabild aussehen sollen und Sie sie nicht zurückholen wollen.</p>
+<p><strong>Neuinstallation:</strong> aus.</p>
+
+<h3 id="additional-border-correction">Randabdunklung zusätzlich ausgleichen</h3>
+<p><strong>Hintergrund:</strong> Die Kamera speichert Tabellen, die die Abdunklung und den Farbstich zu den
+Bildrändern hin ausgleichen. Der Merrill Converter schreibt sie immer als Korrekturtabelle in das DNG, wenn
+die Datei sie enthält; ohne die Korrektur sind die Bildränder deutlich grün. Auch mit diesen Tabellen fehlen
+grauen Flächen zum Rand hin bis zu 10&nbsp;% Rot.</p>
+<p><strong>Was sie bewirkt:</strong> Sie korrigiert Rot und Blau zum Rand hin zusätzlich, mit einem weiteren
+Wert, den die Kamera für jede Weißabgleich-Einstellung speichert. Die Korrektur geht in die Korrekturtabelle
+des DNG ein; die Rohdaten bleiben unverändert.</p>
+<p><strong>Was beobachtet wurde:</strong> Mit dem Schritt sank der Mangel an Rot an den Rändern der Aufnahmen
+der DP1&nbsp;Merrill auf höchstens etwa 0,5&nbsp;%; bei der DP2&nbsp;Merrill ließ sich im Rahmen der
+Messgenauigkeit keine Restabweichung nachweisen. Die eine geprüfte Aufnahme der DP3&nbsp;Merrill passt im
+Sichtvergleich. Die eine geprüfte Aufnahme der SD1&nbsp;Merrill enthält den Wert nicht; sie erhält den
+Hinweis <span class="ui">Zusätzliche Randkorrektur nicht verfügbar</span>.</p>
+<p><strong>Zu beachten:</strong> Eine Beschreibung dieses Wertes war nicht zu finden. Die Regel ist aus
+Messungen an 8 Aufnahmen der DP1&nbsp;Merrill und der DP2&nbsp;Merrill abgeleitet und kann bei anderen
+Kameras, Objektiven oder Weißabgleich-Einstellungen falsch sein.</p>
+<p><strong>Wann ausschalten:</strong> wenn die Ränder Ihrer Bilder im Vergleich mit dem Kamerabild rötlich
+oder bläulich aussehen.</p>
+<p><strong>Neuinstallation:</strong> ein.</p>
+
+<h3 id="colour-mode-matrix">Farbmatrix des Farbmodus anwenden</h3>
+<p><strong>Hintergrund:</strong> An der Kamera ist für jede Aufnahme ein Farbmodus eingestellt, zum Beispiel
+Standard oder Neutral. Für jeden Farbmodus speichert die Kamera eine Farbmatrix. Die Matrix von Standard
+ändert nichts; die Matrix von Neutral nimmt etwa 12&nbsp;% der Farbigkeit heraus und lässt Grau
+unverändert.</p>
+<p><strong>Was sie bewirkt:</strong> Sie wählt für das Öffnen des DNG ein Farbprofil, das die Farbmatrix des
+Farbmodus der Aufnahme enthält (siehe <a href="#colour-profiles">Farbprofil wählen</a>). Übernommen wird nur die Farbmatrix; die Einstellungen der Kamera
+für Kontrast, Sättigung und Schärfe werden nicht angewendet.</p>
+<p><strong>Was beobachtet wurde:</strong> In Adobes Wiedergabe bringt die Matrix keinen klaren Gewinn. Mit
+ihr erscheinen die gemessenen Aufnahmen etwa 10&nbsp;% weniger farbig als das Kamerabild; manche kommen ihm
+näher, etwa ebenso viele entfernen sich davon. Sehr kräftige Farben, die Adobe sonst farbiger wiedergibt als
+das Kamerabild, kommen ihm näher; Himmel und gedeckte Farben können zu grau werden. Geprüft wurden nur die
+Modi Neutral und Standard.</p>
+<p><strong>Wann einschalten:</strong> wenn Sie die gedeckteren Farben des an der Kamera eingestellten
+Farbmodus, zum Beispiel Neutral, als Ausgangspunkt in Ihrem Raw-Konverter haben wollen.</p>
+<p><strong>Neuinstallation:</strong> aus.</p>
+
+<h3 id="blue-tone-adjustment">Blautöne anpassen</h3>
+<p><strong>Hintergrund:</strong> In Adobes Wiedergabe erscheinen Türkis und Blau, zum Beispiel Himmel und
+Wasser, grünlicher als im Kamerabild.</p>
+<p><strong>Was sie bewirkt:</strong> Sie wählt für das Öffnen des DNG ein Farbprofil mit einer Farbtontabelle, die
+Türkis und Blau in Richtung Blau verschiebt (siehe <a href="#colour-profiles">Farbprofil wählen</a>). Die Rohdaten und alle anderen Farben bleiben unverändert. Auch die beiden
+Vorschaubilder im DNG zeigen die Verschiebung. Die Tabelle ist für alle Kameras gleich.</p>
+<p><strong>Nur im Farbmodus Neutral:</strong> Die Option wirkt nur bei Aufnahmen, für die an der Kamera der
+Farbmodus Neutral eingestellt war. Bei allen anderen, zum Beispiel in Standard oder Vivid, wird konvertiert, als
+wäre sie ausgeschaltet. An einer Farbtafel, aufgenommen in Standard, kam Türkis ohne die Verschiebung dem
+Kamerabild viel näher als mit ihr. Für die übrigen Farbmodi gibt es kaum Vergleichsaufnahmen. Sieht Türkis
+oder Blau in Lightroom grünlicher aus als im Kamerabild, wählen Sie dort das Farbprofil mit der Verschiebung.</p>
+<p><strong>Was beobachtet wurde:</strong> Von 22 verglichenen Aufnahmen kamen 19 dem Kamerabild näher, 2
+entfernten sich etwas. Hellblauer Himmel kann zu violett werden; zu sehen war das an 2 Aufnahmen. Rot und
+Orange weichen weiterhin vom Kamerabild ab. Kunstlicht und Aufnahmen über ISO 400 wurden nicht geprüft.</p>
+<p><strong>Wann ausschalten:</strong> wenn Himmel in Lightroom violetter aussieht als im Kamerabild oder wenn Sie
+Blautöne lieber selbst korrigieren.</p>
+<p><strong>Neuinstallation:</strong> ein. In Version 0.2.0 war sie bei einer Neuinstallation aus. Ein Update ändert
+gespeicherte Einstellungen nicht: Steht die Option nach dem Update auf „aus“, schalten Sie sie selbst ein.</p>
+
+<h2 id="colour-profiles">Farbprofil im Raw-Konverter wählen</h2>
+<p>Jede DNG-Datei enthält vier Farbprofile. Die Optionen
+<a href="#colour-mode-matrix"><span class="ui">Farbmatrix des Farbmodus anwenden</span></a> und
+<a href="#blue-tone-adjustment"><span class="ui">Blautöne anpassen</span></a> bestimmen, welches davon beim
+Öffnen des DNG gilt. In Lightroom und Camera Raw können Sie zu einem anderen wechseln, ohne die Datei neu zu
+konvertieren; die Profile stehen dort unter den folgenden Namen zur Auswahl.</p>
+<p>Bei Aufnahmen, die nicht im Farbmodus Neutral entstanden sind, gilt beim Öffnen immer ein Profil mit
+<em>Blue Off</em> (siehe <a href="#blue-tone-adjustment">Blautöne anpassen</a>). Die anderen sind auch in diesen
+DNG-Dateien enthalten.</p>
+<table>
+  <thead>
+    <tr><th>Farbprofil</th><th>Blautöne anpassen</th><th>Farbmatrix des Farbmodus anwenden</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Merrill Converter</td><td>ein</td><td>aus</td></tr>
+    <tr><td>Merrill Converter Blue Off</td><td>aus</td><td>aus</td></tr>
+    <tr><td>Merrill Converter Color Mode</td><td>ein</td><td>ein</td></tr>
+    <tr><td>Merrill Converter Color Mode Blue Off</td><td>aus</td><td>ein</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>Bei Aufnahmen im Farbmodus Standard sehen die Profile mit und ohne <em>Color Mode</em> gleich aus, weil
+    die Matrix von Standard nichts ändert. Enthält eine Datei die Matrix ihres Farbmodus nicht, hat das DNG nur
+    die ersten beiden Profile.</li>
+  <li>Die Vorschaubilder im DNG zeigen das Profil, das beim Öffnen gilt. Ihre Wahl ändert sie nicht.</li>
+  <li>Die Entsättigung dunkler Töne und die der Lichter rechnen mit der Matrix des Profils, das beim Öffnen gilt.
+    Nach dem Wechsel zu einem Profil mit der anderen Matrix weicht das Bild deshalb ganz leicht von einer neuen
+    Konvertierung mit geänderter Option ab.</li>
+  <li><strong>Bereits bearbeitete Bilder:</strong> Lightroom merkt sich den Namen des Profils. Konvertieren Sie eine Datei neu,
+    die Sie mit einem DNG aus Version 0.3.0 und den Standardoptionen bearbeitet haben, behält sie ihre Farben.
+    War <span class="ui">Blautöne anpassen</span> ausgeschaltet, wie es in Version 0.2.0 Standard war, oder
+    <span class="ui">Farbmatrix des Farbmodus anwenden</span> eingeschaltet, wechselt das Bild auf das Profil
+    <em>Merrill Converter</em>. Wählen Sie dann einmal das passende Profil.</li>
+</ul>
+</main>
+<footer>
+  <p>Hilfe zum Merrill Converter · <a href="about.html">Lizenz und Herkunft</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<Project>
+
+  <!--
+    Build settings of the installer project. The common settings of the
+    repository (the one version number of section 8.8 of the architecture
+    documentation, warnings as errors) are taken from the root file.
+  -->
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)..'))" />
+
+  <!--
+    The WiX SDK does not know the artifacts output of the .NET SDK, so the
+    option artifacts-path and UseArtifactsOutput have no effect on it (result
+    of WP-0.11). The output folders are therefore set here, below the same
+    artifacts folder: ArtifactsPath is what the option artifacts-path sets;
+    without it the folder artifacts at the repository root is used.
+    BaseIntermediateOutputPath has to be set before the SDK uses it, that is
+    in this file.
+  -->
+  <PropertyGroup>
+    <ArtifactsPath Condition="'$(ArtifactsPath)' == ''">$(MSBuildThisFileDirectory)..\artifacts</ArtifactsPath>
+    <!-- The same folder with a backslash at its end; ArtifactsPath itself
+         cannot be changed when it is given on the command line. -->
+    <ArtifactsDir>$([MSBuild]::NormalizeDirectory('$(ArtifactsPath)'))</ArtifactsDir>
+    <BaseIntermediateOutputPath>$(ArtifactsDir)obj\$(MSBuildProjectName)\</BaseIntermediateOutputPath>
+    <BaseOutputPath>$(ArtifactsDir)bin\$(MSBuildProjectName)\</BaseOutputPath>
+  </PropertyGroup>
+
+</Project>

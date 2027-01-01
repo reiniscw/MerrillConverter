@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Hilfe zum Merrill Converter</title>
+<link rel="stylesheet" href="../help.css">
+</head>
+<body>
+<header class="page-head">
+  <a class="brand" href="index.html">
+    <img src="logo.svg" alt="Logo des Merrill Converter" width="56" height="56">
+    <span><span class="brand-name">Merrill Converter</span><span class="brand-sub">Hilfe</span></span>
+  </a>
+  <p class="language-switch"><a href="../en/index.html" hreflang="en" lang="en">English</a></p>
+</header>
+<nav aria-label="Seiten der Hilfe">
+  <ul>
+    <li><a href="index.html" aria-current="page">Übersicht</a></li>
+    <li><a href="operation.html">Bedienung</a></li>
+    <li><a href="options.html">Konvertierungsoptionen</a></li>
+    <li><a href="results.html">Ergebnisse, Ursachen und Hinweise</a></li>
+    <li><a href="installation.html">Installation</a></li>
+    <li><a href="foveon.html">Foveon-Sensor</a></li>
+    <li><a href="about.html">Über</a></li>
+  </ul>
+</nav>
+<main>
+<h1>Hilfe zum Merrill Converter</h1>
+
+<p>Der Merrill Converter wandelt die Rohdateien (X3F) der Sigma-Kameras DP1&nbsp;Merrill, DP2&nbsp;Merrill,
+DP3&nbsp;Merrill und SD1&nbsp;Merrill in DNG-Dateien um, die Adobe Lightroom und Adobe Photoshop (Camera Raw)
+öffnen können. Er konvertiert viele Dateien in einem Lauf und greift nicht auf das Internet zu. Ihre
+X3F-Dateien werden nur gelesen, nie verändert.</p>
+
+<div class="benefit">
+  <p class="benefit-title">Direkt weiter in Lightroom und Photoshop</p>
+  <p>Lightroom und Camera Raw, der Raw-Konverter von Photoshop, können die X3F-Dateien der Merrill-Kameras nicht
+  öffnen. Mit dem Merrill Converter geht das: Die DNG-Datei öffnen Sie <strong>direkt in Lightroom und in
+  Photoshop</strong> und bearbeiten sie dort wie jede andere Raw-Datei, mit Weißabgleich, Belichtung, Lichtern,
+  Tiefen und Farbprofilen. Ein Umweg über fertig entwickelte TIFF- oder JPEG-Bilder ist nicht nötig.</p>
+</div>
+
+<h2 id="in-brief">In Kürze</h2>
+<ol>
+  <li>Nehmen Sie Ihre X3F-Dateien in die Dateiliste auf: mit
+    <span class="ui">Dateien hinzufügen…</span>, mit <span class="ui">Ordner hinzufügen…</span> oder indem Sie
+    Dateien und Ordner in das Hauptfenster ziehen.</li>
+  <li>Prüfen Sie die <span class="ui">Optionen</span>, vor allem den
+    Zielordner unter <span class="ui">Ziel</span>.</li>
+  <li>Klicken Sie auf <span class="ui">Alle konvertieren</span>.</li>
+  <li>Lesen Sie das Ergebnis jeder Datei in der Spalte <span class="ui">Ergebnis</span> der Dateiliste.</li>
+</ol>
+
+<h2 id="contents">Inhalt</h2>
+<ul>
+  <li><a href="operation.html">Bedienung</a>: das Hauptfenster, Dateien und Ordner hinzufügen, einen Lauf
+    starten, abbrechen und wiederholen, die DNG-Dateien finden, Vorschaubild, Aufnahmedaten und Histogramm,
+    Sprache und der Speicherort der Einstellungen.</li>
+  <li><a href="options.html">Konvertierungsoptionen</a>: was jede der zehn Optionen bewirkt, wann Sie sie
+    ein- oder ausschalten, und ihr Wert bei einer Neuinstallation.</li>
+  <li><a href="results.html">Ergebnisse, Ursachen und Hinweise</a>: was das Ergebnis einer Datei bedeutet
+    und was Sie tun können.</li>
+  <li><a href="installation.html">Installation, Aktualisierung und Deinstallation</a>: die
+    SmartScreen-Warnung, der Installationsumfang, Aktualisieren und Deinstallieren.</li>
+  <li><a href="foveon.html">Der Foveon-Sensor der Merrill-Kameras</a>: wie er Farben misst und was ihn von einem
+    Sensor mit Bayer-Filter unterscheidet.</li>
+  <li><a href="about.html">Über</a>: Lizenz, Gewährleistung und Haftung und die Kalpanika X3F Tools als Vorlage.</li>
+</ul>
+
+<h2 id="files">Welche Dateien sich konvertieren lassen</h2>
+<ul>
+  <li>Die X3F-Dateien der Sigma DP1&nbsp;Merrill, DP2&nbsp;Merrill, DP3&nbsp;Merrill und SD1&nbsp;Merrill.</li>
+  <li>Eine Datei wird an ihrem Datenformat erkannt, nicht am Namen der Kamera. Dateien der Sigma SD1 (ohne
+    „Merrill“) werden konvertiert, wenn sie im selben Datenformat gespeichert sind, ohne Gewähr.</li>
+  <li>Dateien in den Rohdaten-Auflösungen Medium und Low werden mit denselben Schritten konvertiert wie
+    Dateien in voller Auflösung, ohne Gewähr.</li>
+  <li>Dateien der Quattro-Kameras werden nicht unterstützt; sie erhalten die Ursache
+    <span class="ui">Kamera nicht unterstützt</span> (siehe <a href="results.html#causes">Ursachen</a>).</li>
+</ul>
+
+<h2 id="dng">Was die DNG-Datei enthält</h2>
+<p>Aus jeder X3F-Datei entsteht eine DNG-Datei mit demselben Namen und der Endung <code>.dng</code>. Die
+DNG-Datei enthält:</p>
+<ul>
+  <li>Das Rohbild des ganzen Sensors, verlustfrei komprimiert. Pixel, die die Kamera als defekt führt, werden
+    durch Werte ihrer Nachbarn ersetzt; Pixel, die die Kamera als gesättigt kennzeichnet, werden auf den
+    höchsten Wert gesetzt und gelten damit als voll belichtet.</li>
+  <li>Die Randkorrektur der Kamera, die die Abdunklung und den Farbstich zu den Bildrändern hin ausgleicht,
+    als Korrekturtabelle. Lightroom und Camera Raw wenden sie an; die Rohdaten selbst bleiben unkorrigiert.
+    Ein Programm, das die Korrekturtabelle nicht beachtet, zum Beispiel die Raw-Anzeige von Windows, zeigt
+    das Bild ohne Randkorrektur, mit grünlichen Rändern.</li>
+  <li>Vier Farbprofile mit dem Weißabgleich der Aufnahme und der Tonwertkurve des Kamerabildes, damit sich das
+    DNG etwa so hell öffnet wie das Kamerabild. Im Raw-Konverter können Sie zwischen ihnen wählen
+    (siehe <a href="options.html#colour-profiles">Farbprofil wählen</a>).</li>
+  <li>Die Aufnahmedaten: Aufnahmezeit, Belichtungszeit, Blende, ISO-Wert, Belichtungsprogramm,
+    Belichtungskorrektur, Messmethode, Blitz, Brennweite, Brennweitenbereich und größte Blende des
+    Objektivs, Weißabgleich (automatisch oder manuell), Hersteller, Modell und Seriennummer der Kamera, der
+    Name der X3F-Datei und die Ausrichtung, damit Hochformat-Aufnahmen aufrecht erscheinen. Ein
+    Objektivname wird nicht geschrieben; die X3F-Datei enthält keinen. Einstellungen der Kamera, für die das
+    DNG kein Feld hat, werden nicht geschrieben: Firmware-Version, Autofokus- und Auslösemodus, Farbmodus,
+    die Einstellungen für Kontrast, Sättigung und Schärfe sowie die Sensortemperatur. Sie bleiben in der
+    X3F-Datei erhalten.</li>
+  <li>Zwei Vorschaubilder, die aus den verarbeiteten Rohdaten berechnet werden: ein kleines mit höchstens
+    256 Pixeln und ein JPEG-Bild mit mindestens 1024 Pixeln an der langen Seite. Das Bild, das die Kamera in
+    der X3F-Datei gespeichert hat, wird nicht übernommen.</li>
+  <li>Name und Version des Merrill Converter.</li>
+</ul>
+<p class="hint">Das <em>Kamerabild</em> ist das Bild, das die Kamera selbst aus der Aufnahme berechnet und in
+der X3F-Datei speichert. Der Merrill Converter strebt ein damit vergleichbares Bild an; die
+<a href="options.html#picture">Optionen für das Bild</a> wurden daran beurteilt.</p>
+</main>
+<footer>
+  <p>Hilfe zum Merrill Converter · <a href="about.html">Lizenz und Herkunft</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <UseMicrosoftTestingPlatformRunner>true</UseMicrosoftTestingPlatformRunner>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" Version="3.2.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\MerrillConverter.App\MerrillConverter.App.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The helper of the file tests that finds the test files (section 8 of the test concept). -->
+    <Compile Include="..\MerrillConverter.Core.Tests\Files\TestFiles.cs" Link="Files\TestFiles.cs" />
+    <!-- The reader of the reference DNGs (TC-F-18). -->
+    <Compile Include="..\MerrillConverter.Core.Tests\Helpers\TiffReader.cs" Link="Helpers\TiffReader.cs" />
+    <!-- The helper that takes a number of source files for a run (TC-F-15). -->
+    <Compile Include="..\MerrillConverter.Core.Tests\Files\RunSourceFiles.cs" Link="Files\RunSourceFiles.cs" />
+  </ItemGroup>
+
+</Project>

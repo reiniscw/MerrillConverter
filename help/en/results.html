@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Results, causes and notes – Merrill Converter Help</title>
+<link rel="stylesheet" href="../help.css">
+</head>
+<body>
+<header class="page-head">
+  <a class="brand" href="index.html">
+    <img src="logo.svg" alt="Logo of the Merrill Converter" width="56" height="56">
+    <span><span class="brand-name">Merrill Converter</span><span class="brand-sub">Help</span></span>
+  </a>
+  <p class="language-switch"><a href="../de/results.html" hreflang="de" lang="de">Deutsch</a></p>
+</header>
+<nav aria-label="Help pages">
+  <ul>
+    <li><a href="index.html">Overview</a></li>
+    <li><a href="operation.html">Operation</a></li>
+    <li><a href="options.html">Conversion options</a></li>
+    <li><a href="results.html" aria-current="page">Results, causes and notes</a></li>
+    <li><a href="installation.html">Installation</a></li>
+    <li><a href="foveon.html">Foveon sensor</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+</nav>
+<main>
+<h1>Results, causes and notes</h1>
+
+<p>In a run each file gets exactly one result, shown in the column <span class="ui">Result</span> of the
+file list. The result <span class="ui">Failed</span> comes with a cause that says why. A result can also
+carry notes; a note says that a processing step was left out. At the end of the run the main window shows how
+many files of this run have each of the four results.</p>
+
+<h2 id="results">Results</h2>
+<table>
+  <thead>
+    <tr><th>Result</th><th>Meaning</th><th>What you can do</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span class="ui">Converted</span></td>
+      <td>The DNG file is completely written.</td>
+      <td>Nothing. If the result carries a note, see <a href="#notes">Notes</a>.</td>
+    </tr>
+    <tr>
+      <td><span class="ui">Skipped (target file exists)</span></td>
+      <td>The DNG file already exists and the rule under <span class="ui">If the target file exists</span>
+        is <span class="ui">Skip</span>. Nothing is written; the existing file stays unchanged. The file
+        list shows in short <span class="ui">Skipped: DNG in …</span> and the folder that contains it; hold the
+        mouse pointer over it to see the complete result with the whole path. This also
+        happens when a file further up in the file list has the same target file in the same run.</td>
+      <td>Check that the right target folder is set. To convert the file nevertheless, choose
+        <span class="ui">Overwrite</span> or
+        <span class="ui">Add a number to the name</span>, select the file in the list and click
+        <span class="ui">Convert selected</span> (see <a href="options.html#existing-target-file">If the target file exists</a>).</td>
+    </tr>
+    <tr>
+      <td><span class="ui">Cancelled</span></td>
+      <td>The run was cancelled before the file was finished, or before it was started. No partly written
+        file remains.</td>
+      <td>Convert the file in a new run with <span class="ui">Try again</span>
+        (see <a href="operation.html#retry">Operation</a>).</td>
+    </tr>
+    <tr>
+      <td><span class="ui">Failed</span></td>
+      <td>The file could not be converted; the cause says why. No partly written file remains. The other files
+        of the run are not affected.</td>
+      <td>See <a href="#causes">Causes</a>.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="causes">Causes</h2>
+<p>Three causes can be followed by a colon and a message: <span class="ui">DNG file cannot be
+written</span> and <span class="ui">Source file cannot be opened or read</span> by the message of Windows,
+<span class="ui">Unexpected error</span> by the message of the error. The message of Windows is in the
+language of Windows, for example “DNG file cannot be written: There is not enough space on the disk.”</p>
+<table>
+  <thead>
+    <tr><th>Cause</th><th>Meaning</th><th>What you can do</th></tr>
+  </thead>
+  <tbody>
+    <tr id="cause-not-an-x3f-file">
+      <td><span class="ui">Not an X3F file</span></td>
+      <td>The file has the extension <code>.x3f</code>, but it does not begin as an X3F file does.</td>
+      <td>The file is damaged, or it is a file of another kind with the extension <code>.x3f</code>. Copy it
+        again from the memory card or from your backup.</td>
+    </tr>
+    <tr id="cause-camera-not-supported">
+      <td><span class="ui">Camera not supported</span></td>
+      <td>The X3F file comes from a camera that the Merrill Converter does not support: from a Quattro camera,
+        or from a camera that stores its data in another format than the Merrill cameras.</td>
+      <td>The file cannot be converted with the Merrill Converter.</td>
+    </tr>
+    <tr id="cause-file-header-missing">
+      <td><span class="ui">File header missing or unreadable</span></td>
+      <td>The start of the file or its list of contents is missing or cannot be interpreted, for example in a
+        file that is cut off because it was not copied completely.</td>
+      <td rowspan="3">The file is damaged or incomplete. Copy it again from the memory card or from your
+        backup, add the copy and convert it again.</td>
+    </tr>
+    <tr id="cause-camera-data-missing">
+      <td><span class="ui">Camera data missing or unreadable</span></td>
+      <td>The block with the calibration values and shot values that the camera stores in the file is missing
+        or cannot be interpreted.</td>
+    </tr>
+    <tr id="cause-raw-image-missing">
+      <td><span class="ui">Raw image missing or unreadable</span></td>
+      <td>The file contains no raw image, or the raw image cannot be decoded.</td>
+    </tr>
+    <tr id="cause-black-level-areas-missing">
+      <td><span class="ui">Black level areas missing or unreadable</span></td>
+      <td>The camera data do not name the shielded border areas of the sensor in which the black level is
+        measured.</td>
+      <td rowspan="6">Every conversion needs these values of the camera data. The file is probably damaged:
+        copy it again from the memory card or from your backup. If the cause stays, the file cannot be
+        converted.</td>
+    </tr>
+    <tr id="cause-white-level-missing">
+      <td><span class="ui">White level missing or unreadable</span></td>
+      <td>The camera data do not contain the white level, the value at which the sensor is saturated.</td>
+    </tr>
+    <tr id="cause-active-area-missing">
+      <td><span class="ui">Active image area missing or unreadable</span></td>
+      <td>The camera data do not say which part of the stored image is the picture.</td>
+    </tr>
+    <tr id="cause-white-balance-gains-missing">
+      <td><span class="ui">White balance gains of the shot missing or unreadable</span></td>
+      <td>The camera data do not contain the white balance gains for the white balance setting of the
+        shot.</td>
+    </tr>
+    <tr id="cause-overcast-gains-missing">
+      <td><span class="ui">White balance gains for “Overcast” missing or unreadable</span></td>
+      <td>The camera data do not contain the white balance gains for the setting “Overcast”, which the colour
+        profile of the DNG needs.</td>
+    </tr>
+    <tr id="cause-color-matrix-missing">
+      <td><span class="ui">Colour matrix missing or unreadable</span></td>
+      <td>The camera data do not contain the colour matrix for the white balance setting of the shot.</td>
+    </tr>
+    <tr id="cause-write-failed">
+      <td><span class="ui">DNG file cannot be written</span></td>
+      <td>The DNG file could not be written, for example because the target folder is not writable or the disk
+        is full. No partly written file remains.</td>
+      <td>Make room on the drive, or make sure that you may write into the folder, or choose another
+        target folder. Then convert the file again.</td>
+    </tr>
+    <tr id="cause-source-file-not-readable">
+      <td><span class="ui">Source file cannot be opened or read</span></td>
+      <td>The X3F file could not be opened or read, for example because it does not exist any more, because
+        access to it is denied or because of a read error.</td>
+      <td>Check that the file is still in its place and that the drive or memory card is connected. If you
+        moved the file, add it again from its new place. With a read error, copy the file again from your
+        backup.</td>
+    </tr>
+    <tr id="cause-unexpected-error">
+      <td><span class="ui">Unexpected error</span></td>
+      <td>An error occurred that the application does not expect. The message of the error follows the
+        cause.</td>
+      <td>Convert the file again. If the error occurs again, the file cannot be converted with this version of
+        the Merrill Converter.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="notes">Notes</h2>
+<p>A note says that a processing step was left out because the file lacks the camera data that only this step
+needs. The rest of the conversion is done.</p>
+<table>
+  <thead>
+    <tr><th>Note</th><th>Meaning</th><th>What you can do</th></tr>
+  </thead>
+  <tbody>
+    <tr id="note-border-correction-not-available">
+      <td><span class="ui">Border correction not available</span></td>
+      <td>The camera data contain no complete border correction tables, or no aperture value for choosing
+        them, or tables for the aperture and the focus distance of the shot are missing. The DNG contains no correction table; the darkening and the colour cast towards the edges of the
+        picture stay uncorrected. The desaturation of dark tones and of highlights work without the border
+        correction.</td>
+      <td>Correct the edges of the picture in your raw converter if needed.</td>
+    </tr>
+    <tr id="note-additional-border-correction-not-available">
+      <td><span class="ui">Additional border correction not available</span></td>
+      <td>The option <span class="ui">Extra correction of border shading</span> is switched on, but the file does not
+        contain the value that it needs. The file is converted with the border correction of the camera tables
+        only and counts as converted.</td>
+      <td>Nothing. The note only informs you
+        (see <a href="options.html#additional-border-correction">Extra correction of border shading</a>).</td>
+    </tr>
+    <tr id="note-colour-mode-matrix-not-available">
+      <td><span class="ui">Colour matrix of the colour mode not available</span></td>
+      <td>The option <span class="ui">Apply colour matrix of colour mode</span> is switched on, but the file
+        does not contain the matrix for its colour mode. The DNG opens as with the option switched
+        off and contains two colour profiles instead of four.</td>
+      <td>Nothing. The note only informs you
+        (see <a href="options.html#colour-mode-matrix">Apply colour matrix of colour mode</a>).</td>
+    </tr>
+    <tr id="note-iso-values-not-available">
+      <td><span class="ui">ISO values not available</span></td>
+      <td>The camera data do not contain the ISO values. The file is converted as if it was shot at the base
+        ISO value of the sensor. The brightness with which the DNG opens can therefore differ from the camera
+        image.</td>
+      <td>Correct the exposure in your raw converter if needed.</td>
+    </tr>
+  </tbody>
+</table>
+</main>
+<footer>
+  <p>Merrill Converter Help · <a href="about.html">Licence and origin</a></p>
+</footer>
+</body>
+</html>

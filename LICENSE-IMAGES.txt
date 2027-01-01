@@ -1,0 +1,64 @@
+Licence of the images of the Merrill Converter
+==============================================
+
+Copyright 2026 Wolfgang Reinisch, as far as the images are protected by
+copyright.
+
+1. What this licence applies to
+
+This licence applies to the logo, the icon and the splash image of the
+Merrill Converter and to the image of its packaging in the dialogs of the
+installer ("the images"): the image files in the folder assets/ of the
+source repository, and every copy of them or image derived from them in
+the program files, the help pages and the installer.
+
+The Apache License, Version 2.0 (file LICENSE), under which the Merrill
+Converter is published, does not apply to the images.
+
+2. Origin
+
+The images were generated with artificial intelligence, using the service
+Higgsfield (https://higgsfield.ai). The terms of use of this service do not
+permit that the images are used to train models of artificial intelligence.
+Therefore the images are not published under the Apache License.
+
+The image of the packaging in the dialogs of the installer is generated with
+artificial intelligence like the others. For technical reasons it cannot
+hold the marks of origin that Higgsfield embeds in its files. The unchanged
+file with these marks is assets/original/packaging.png in the source
+repository.
+
+3. What is permitted
+
+Everyone may, free of charge and also commercially,
+
+  a) use, copy and distribute the images as part of the Merrill Converter,
+     in source or binary form, unchanged or in a modified version of the
+     Merrill Converter;
+  b) show the images in order to refer to the Merrill Converter, for example
+     in a description, a review or a documentation;
+  c) scale and crop the images and convert their file format for these
+     purposes.
+
+4. Conditions
+
+  a) The images, and data derived from them, must not be used to train,
+     fine-tune, distil or otherwise improve models or systems of machine
+     learning or artificial intelligence, and nobody may be permitted to do
+     so.
+  b) It must not be claimed that the images were made by a human, and marks
+     of their origin in the image files must not be removed in order to hide
+     it.
+  c) Whoever distributes the images passes this licence on with them.
+
+Every other use needs the permission of the copyright holder. Whoever does
+not want to accept this licence can remove the images or replace them by
+others; the rest of the Merrill Converter can be used under the Apache
+License without them.
+
+5. No warranty
+
+The images are provided "as is", without warranty of any kind, in particular
+without warranty that they are unique or free of rights of third parties. As
+far as the law permits, the copyright holder is not liable for damages that
+arise from the use of the images.

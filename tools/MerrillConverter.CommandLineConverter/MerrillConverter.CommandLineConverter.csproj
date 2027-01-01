@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Converter for the command line (work package WP-2.12) and measuring
+    program (WP-4.3, WP-5.6; section 4 of the test concept): converts X3F
+    files with the conversion library, one at a time or in one run with a
+    given number of conversions at the same time, and records the result, the
+    time of every step and the peak memory of the process, as a table and as
+    CSV. A test tool, not part of the product.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>MerrillConverter.CommandLineConverter</RootNamespace>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\MerrillConverter.Core\MerrillConverter.Core.csproj" />
+  </ItemGroup>
+
+</Project>

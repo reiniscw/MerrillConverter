@@ -1,0 +1,23 @@
+<Project>
+
+  <!--
+    Common build settings of the Merrill Converter (section 8.8 of the
+    architecture documentation: one version number in one place of the build).
+    The feasibility prototype in Prototype/ keeps its own settings and output
+    folders; these settings do not apply to it.
+  -->
+  <PropertyGroup Condition="!$([MSBuild]::MakeRelative('$(MSBuildThisFileDirectory)', '$(MSBuildProjectDirectory)').StartsWith('Prototype'))">
+    <Version>0.5.0</Version>
+
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+
+    <!-- Use of a programming interface that exists only on Windows (SRS-GEN-007). -->
+    <WarningsAsErrors>$(WarningsAsErrors);CA1416</WarningsAsErrors>
+
+    <!-- Build output goes to artifacts/ at the repository root, not to bin/ and obj/. -->
+    <UseArtifactsOutput>true</UseArtifactsOutput>
+  </PropertyGroup>
+
+</Project>

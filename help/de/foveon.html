@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Der Foveon-Sensor – Hilfe zum Merrill Converter</title>
+<link rel="stylesheet" href="../help.css">
+</head>
+<body>
+<header class="page-head">
+  <a class="brand" href="index.html">
+    <img src="logo.svg" alt="Logo des Merrill Converter" width="56" height="56">
+    <span><span class="brand-name">Merrill Converter</span><span class="brand-sub">Hilfe</span></span>
+  </a>
+  <p class="language-switch"><a href="../en/foveon.html" hreflang="en" lang="en">English</a></p>
+</header>
+<nav aria-label="Seiten der Hilfe">
+  <ul>
+    <li><a href="index.html">Übersicht</a></li>
+    <li><a href="operation.html">Bedienung</a></li>
+    <li><a href="options.html">Konvertierungsoptionen</a></li>
+    <li><a href="results.html">Ergebnisse, Ursachen und Hinweise</a></li>
+    <li><a href="installation.html">Installation</a></li>
+    <li><a href="foveon.html" aria-current="page">Foveon-Sensor</a></li>
+    <li><a href="about.html">Über</a></li>
+  </ul>
+</nav>
+<main>
+<h1>Der Foveon-Sensor der Merrill-Kameras</h1>
+
+<p>Die Sigma-Kameras DP1&nbsp;Merrill, DP2&nbsp;Merrill, DP3&nbsp;Merrill und SD1&nbsp;Merrill haben einen Sensor,
+der anders arbeitet als der fast aller anderen Digitalkameras: Er misst an jedem Pixel alle drei Grundfarben, in
+drei Schichten übereinander.</p>
+
+<figure>
+  <img src="sensor-comparison.svg" width="960" height="540" alt="Links ein Bayer-Sensor: Ein Mosaik aus roten, grünen und blauen Filtern liegt über einer lichtempfindlichen Schicht. Rechts der Foveon-Sensor: drei lichtempfindliche Schichten übereinander, oben vor allem für Blau, in der Mitte für Grün, unten für Rot.">
+  <figcaption>Ein Mosaik aus Farbfiltern über einer Schicht (links) oder drei Schichten übereinander (rechts).
+    Vereinfachte Darstellung.</figcaption>
+</figure>
+
+<h2 id="bayer">Der übliche Weg: ein Mosaik aus Farbfiltern</h2>
+<p>Die meisten Digitalkameras haben eine einzige lichtempfindliche Schicht. Sie unterscheidet keine Farben. Deshalb
+liegt über jedem Pixel ein roter, grüner oder blauer Filter, angeordnet im <em>Bayer-Muster</em>: die Hälfte der Pixel
+grün, je ein Viertel rot und blau. Jeder Pixel misst nur die Farbe seines Filters. Die beiden anderen schätzt der
+Raw-Konverter aus den Nachbarpixeln (<em>Demosaicing</em>). An feinen Mustern und harten Kanten können dabei Farben
+entstehen, die es im Motiv nicht gibt. Viele Kameras haben dagegen einen Tiefpassfilter, der das Bild leicht
+weichzeichnet.</p>
+
+<h2 id="layers">Der Foveon-Sensor: Silizium als Farbfilter</h2>
+<p>Der Foveon-Sensor nutzt eine Eigenschaft des Siliziums: Je länger die Wellenlänge des Lichts, desto tiefer dringt
+es ein. Blaues Licht wird schon dicht unter der Oberfläche aufgenommen, grünes tiefer, rotes am tiefsten. In
+drei Tiefen liegen Fotodioden. Aus ihren drei Werten ergibt sich die Farbe des Pixels, ohne Farbfilter.</p>
+
+<figure>
+  <img src="light-in-silicon.svg" width="960" height="520" alt="Die Farben des sichtbaren Lichts über der Tiefe im Silizium. Die Eindringtiefe beträgt 0,4 Mikrometer bei Blau (450 nm), 1,6 bei Grün (550 nm) und 3,6 bei Rot (650 nm).">
+  <figcaption>Blaues Licht bleibt nahe der Oberfläche, rotes kommt fast zehnmal so tief.</figcaption>
+</figure>
+
+<h2 id="advantages">Was daran besonders ist</h2>
+<ul>
+  <li><strong>Jeder Pixel misst die ganze Farbe.</strong> Nichts wird aus Nachbarpixeln geschätzt; ein Demosaicing
+    gibt es nicht.</li>
+  <li><strong>Feine Zeichnung ohne Falschfarben.</strong> Farbsäume, wie sie beim Schätzen der Farben entstehen,
+    treten nicht auf. Der Sensor kommt deshalb ohne Tiefpassfilter aus, und Einzelheiten bleiben bis auf den
+    Pixel scharf.</li>
+  <li><strong>Alle drei Schichten in voller Auflösung.</strong> Der Merrill-Sensor misst an 4800&nbsp;×&nbsp;3200 Stellen,
+    in jeder der drei Schichten. Das sind 46&nbsp;Millionen Messwerte für ein Bild mit rund 15&nbsp;Millionen
+    Pixeln, auf 23,5&nbsp;×&nbsp;15,7&nbsp;mm (APS-C). Beim Nachfolger Quattro hat nur noch die oberste Schicht die
+    volle Auflösung.</li>
+</ul>
+
+<figure>
+  <img src="measured-pixels.svg" width="960" height="560" alt="Beim Bayer-Sensor wird Rot an 25 Prozent der Pixel gemessen, Grün an 50 Prozent und Blau an 25 Prozent. Beim Foveon Merrill misst jede der drei Schichten an 100 Prozent der Pixel.">
+  <figcaption>An wie vielen Pixeln jede Farbe gemessen wird.</figcaption>
+</figure>
+
+<figure>
+  <img src="../images/pixels-enlarged.jpg" width="1604" height="488" alt="Dreimal derselbe stark vergrößerte Ausschnitt eines Balkons: als Mosaik aus roten, grünen und blauen Punkten, mit geschätzten Farben und bunten Säumen an den Kanten, und sauber wie von der Merrill-Kamera gemessen.">
+  <figcaption>Ein Ausschnitt von 66&nbsp;×&nbsp;60 Pixeln aus einer Aufnahme der DP1&nbsp;Merrill. Links: was ein
+    Bayer-Sensor davon messen würde. Mitte: die fehlenden Farben, einfach aus den Nachbarpixeln geschätzt, mit bunten
+    Säumen an den Kanten. Rechts: das Bild der Merrill. Links und Mitte sind aus dem rechten Bild berechnet;
+    Raw-Konverter schätzen aufwendiger und unterdrücken die Säume meist besser.</figcaption>
+</figure>
+
+<h2 id="limits">Der Preis dafür</h2>
+<p>Silizium trennt die Farben nicht scharf. Jede Schicht nimmt auch Licht der anderen Farben auf, und die drei
+Schichtbilder sehen sich sehr ähnlich:</p>
+
+<figure>
+  <img src="../images/layers-of-a-shot.jpg" width="1630" height="275" alt="Eine Sonnenblume viermal nebeneinander: die Bilder der oberen, der mittleren und der unteren Schicht in Graustufen, einander sehr ähnlich, und das fertige Farbbild.">
+  <figcaption>Die Messwerte der oberen, mittleren und unteren Schicht einer Aufnahme der DP3&nbsp;Merrill und rechts das
+    Farbbild daraus.</figcaption>
+</figure>
+
+<p>Die Farben stecken in den kleinen Unterschieden zwischen den Schichten. Sie müssen beim Umrechnen kräftig
+verstärkt werden, und das verstärkt auch das Rauschen. Merrill-Kameras zeigen ihre Stärke deshalb bei niedrigen
+ISO-Werten.</p>
+
+<h2 id="converter">Was der Merrill Converter daraus macht</h2>
+<ul>
+  <li>Er übernimmt die Werte aller drei Schichten für jeden Pixel in das DNG. Es wird nichts in ein Bayer-Muster
+    umgerechnet und nichts verkleinert.</li>
+  <li>Er mindert das <a href="options.html#colour-noise-reduction">Farbrauschen</a>, das beim Umrechnen der Farben
+    stärker wird, und übernimmt die Randkorrektur der Kamera.</li>
+  <li>Er legt Farbprofile bei, damit Lightroom und Camera Raw aus den drei Schichten die richtigen Farben
+    berechnen.</li>
+</ul>
+<div class="benefit">
+  <p class="benefit-title">Direkt weiter in Lightroom und Photoshop</p>
+  <p>Lightroom und Camera Raw, der Raw-Konverter von Photoshop, können die X3F-Dateien der Merrill-Kameras nicht
+  öffnen. Mit dem Merrill Converter geht das: Die DNG-Datei öffnen Sie <strong>direkt in Lightroom und in
+  Photoshop</strong> und bearbeiten sie dort wie jede andere Raw-Datei, mit Weißabgleich, Belichtung, Lichtern,
+  Tiefen und Farbprofilen. Ein Umweg über fertig entwickelte TIFF- oder JPEG-Bilder ist nicht nötig.</p>
+</div>
+
+<p class="sources">Angaben zum Sensor: Sigma, technische Daten der DP2&nbsp;Merrill und SD1&nbsp;Merrill. Eindringtiefen:
+Absorption von Silizium bei 300&nbsp;K nach M.&nbsp;A.&nbsp;Green (2008). Unterstützung von X3F durch Adobe: Liste der
+von Camera Raw unterstützten Kameras, Stand Dezember&nbsp;2026. Für Photoshop bietet Sigma ein eigenes
+X3F-Plug-in an, das die Dateien in einem eigenen Fenster entwickelt; für Lightroom gibt es keines. Fotos:
+raw.pixls.us (CC0).</p>
+</main>
+<footer>
+  <p>Hilfe zum Merrill Converter · <a href="about.html">Lizenz und Herkunft</a></p>
+</footer>
+</body>
+</html>

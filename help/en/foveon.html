@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>The Foveon sensor – Merrill Converter Help</title>
+<link rel="stylesheet" href="../help.css">
+</head>
+<body>
+<header class="page-head">
+  <a class="brand" href="index.html">
+    <img src="logo.svg" alt="Logo of the Merrill Converter" width="56" height="56">
+    <span><span class="brand-name">Merrill Converter</span><span class="brand-sub">Help</span></span>
+  </a>
+  <p class="language-switch"><a href="../de/foveon.html" hreflang="de" lang="de">Deutsch</a></p>
+</header>
+<nav aria-label="Help pages">
+  <ul>
+    <li><a href="index.html">Overview</a></li>
+    <li><a href="operation.html">Operation</a></li>
+    <li><a href="options.html">Conversion options</a></li>
+    <li><a href="results.html">Results, causes and notes</a></li>
+    <li><a href="installation.html">Installation</a></li>
+    <li><a href="foveon.html" aria-current="page">Foveon sensor</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+</nav>
+<main>
+<h1>The Foveon sensor of the Merrill cameras</h1>
+
+<p>The Sigma cameras DP1&nbsp;Merrill, DP2&nbsp;Merrill, DP3&nbsp;Merrill and SD1&nbsp;Merrill have a sensor that works
+differently from that of almost all other digital cameras: it measures all three primary colours at every pixel, in
+three layers on top of each other.</p>
+
+<figure>
+  <img src="sensor-comparison.svg" width="960" height="540" alt="Left, a Bayer sensor: a mosaic of red, green and blue filters lies above one light-sensitive layer. Right, the Foveon sensor: three light-sensitive layers on top of each other, the top one mostly for blue, the middle one for green, the bottom one for red.">
+  <figcaption>A mosaic of colour filters above one layer (left), or three layers on top of each other (right).
+    Simplified.</figcaption>
+</figure>
+
+<h2 id="bayer">The usual way: a mosaic of colour filters</h2>
+<p>Most digital cameras have a single light-sensitive layer. It does not tell colours apart. Therefore a red, green or
+blue filter lies above every pixel, arranged in the <em>Bayer pattern</em>: half of the pixels green, a quarter each red
+and blue. Every pixel measures only the colour of its filter. The raw converter estimates the other two from the
+neighbouring pixels (<em>demosaicing</em>). At fine patterns and hard edges this can give colours that the subject does
+not have. Many cameras have a low-pass filter against it, which softens the picture slightly.</p>
+
+<h2 id="layers">The Foveon sensor: silicon as colour filter</h2>
+<p>The Foveon sensor uses a property of silicon: the longer the wavelength of the light, the deeper it goes. Blue
+light is absorbed just below the surface, green light deeper, red light deepest. Photodiodes lie at three depths. Their
+three values give the colour of the pixel, without a colour filter.</p>
+
+<figure>
+  <img src="light-in-silicon.svg" width="960" height="520" alt="The colours of visible light over the depth in silicon. The penetration depth is 0.4 micrometres for blue (450 nm), 1.6 for green (550 nm) and 3.6 for red (650 nm).">
+  <figcaption>Blue light stays near the surface, red light goes almost ten times as deep.</figcaption>
+</figure>
+
+<h2 id="advantages">What is special about it</h2>
+<ul>
+  <li><strong>Every pixel measures the whole colour.</strong> Nothing is estimated from neighbouring pixels; there is
+    no demosaicing.</li>
+  <li><strong>Fine detail without false colours.</strong> Colour fringes as they arise from estimating the colours do
+    not occur. The sensor therefore needs no low-pass filter, and details stay sharp down to the pixel.</li>
+  <li><strong>All three layers in full resolution.</strong> The Merrill sensor measures at 4800&nbsp;×&nbsp;3200 places, in
+    each of the three layers. That is 46&nbsp;million measured values for a picture with about 15&nbsp;million pixels, on
+    23.5&nbsp;×&nbsp;15.7&nbsp;mm (APS-C). In its successor, the Quattro, only the top layer still has the full
+    resolution.</li>
+</ul>
+
+<figure>
+  <img src="measured-pixels.svg" width="960" height="560" alt="In a Bayer sensor red is measured at 25 percent of the pixels, green at 50 percent and blue at 25 percent. In the Foveon Merrill each of the three layers measures at 100 percent of the pixels.">
+  <figcaption>At how many pixels each colour is measured.</figcaption>
+</figure>
+
+<figure>
+  <img src="../images/pixels-enlarged.jpg" width="1604" height="488" alt="Three times the same strongly enlarged part of a balcony: as a mosaic of red, green and blue dots, with estimated colours and coloured fringes at the edges, and clean as the Merrill camera measured it.">
+  <figcaption>A part of 66&nbsp;×&nbsp;60 pixels of a shot of the DP1&nbsp;Merrill. Left: what a Bayer sensor would measure
+    of it. Middle: the missing colours, simply estimated from the neighbouring pixels, with coloured fringes at the
+    edges. Right: the picture of the Merrill. Left and middle are computed from the picture on the right; raw converters
+    estimate with more effort and mostly suppress the fringes better.</figcaption>
+</figure>
+
+<h2 id="limits">The price for it</h2>
+<p>Silicon does not separate the colours sharply. Every layer also absorbs light of the other colours, and the pictures
+of the three layers look very much alike:</p>
+
+<figure>
+  <img src="../images/layers-of-a-shot.jpg" width="1630" height="275" alt="A sunflower four times side by side: the pictures of the top, the middle and the bottom layer in shades of grey, very much alike, and the finished colour picture.">
+  <figcaption>The measured values of the top, middle and bottom layer of a shot of the DP3&nbsp;Merrill, and on the right the
+    colour picture made of them.</figcaption>
+</figure>
+
+<p>The colours are in the small differences between the layers. These have to be amplified strongly in the conversion,
+and that amplifies the noise as well. The Merrill cameras therefore show their strength at low ISO values.</p>
+
+<h2 id="converter">What the Merrill Converter makes of it</h2>
+<ul>
+  <li>It takes the values of all three layers into the DNG for every pixel. Nothing is converted into a Bayer pattern,
+    and nothing is reduced in size.</li>
+  <li>It reduces the <a href="options.html#colour-noise-reduction">colour noise</a>, which grows when the colours are
+    computed, and takes over the border correction of the camera.</li>
+  <li>It adds colour profiles, so that Lightroom and Camera Raw compute the right colours from the three layers.</li>
+</ul>
+<div class="benefit">
+  <p class="benefit-title">Straight on to Lightroom and Photoshop</p>
+  <p>Lightroom and Camera Raw, the raw converter of Photoshop, cannot open the X3F files of the Merrill cameras.
+  With the Merrill Converter it works: you open the DNG file <strong>directly in Lightroom and in
+  Photoshop</strong> and edit it there like any other raw file, with white balance, exposure, highlights, shadows
+  and colour profiles. No detour through finished TIFF or JPEG pictures is needed.</p>
+</div>
+
+<p class="sources">Data of the sensor: Sigma, specifications of the DP2&nbsp;Merrill and SD1&nbsp;Merrill. Penetration
+depths: absorption of silicon at 300&nbsp;K according to M.&nbsp;A.&nbsp;Green (2008). Support of X3F by Adobe: list of the
+cameras supported by Camera Raw, as of December&nbsp;2026. For Photoshop, Sigma offers an X3F plug-in of its own, which
+develops the files in a window of its own; for Lightroom there is none. Photos: raw.pixls.us (CC0).</p>
+</main>
+<footer>
+  <p>Merrill Converter Help · <a href="about.html">Licence and origin</a></p>
+</footer>
+</body>
+</html>

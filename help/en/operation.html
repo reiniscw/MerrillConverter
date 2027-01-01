@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Operation – Merrill Converter Help</title>
+<link rel="stylesheet" href="../help.css">
+</head>
+<body>
+<header class="page-head">
+  <a class="brand" href="index.html">
+    <img src="logo.svg" alt="Logo of the Merrill Converter" width="56" height="56">
+    <span><span class="brand-name">Merrill Converter</span><span class="brand-sub">Help</span></span>
+  </a>
+  <p class="language-switch"><a href="../de/operation.html" hreflang="de" lang="de">Deutsch</a></p>
+</header>
+<nav aria-label="Help pages">
+  <ul>
+    <li><a href="index.html">Overview</a></li>
+    <li><a href="operation.html" aria-current="page">Operation</a></li>
+    <li><a href="options.html">Conversion options</a></li>
+    <li><a href="results.html">Results, causes and notes</a></li>
+    <li><a href="installation.html">Installation</a></li>
+    <li><a href="foveon.html">Foveon sensor</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+</nav>
+<main>
+<h1>Operation</h1>
+
+<h2 id="main-window">The main window</h2>
+<p>Everything you need for a conversion is in the main window; there is no further window for options.
+The main window has these parts:</p>
+<ul>
+  <li>The file list. For each file it shows the columns <span class="ui">Name</span>,
+    <span class="ui">Folder</span> and, during and after a run, <span class="ui">Result</span>. Above it are the
+    commands for the list.</li>
+  <li><span class="ui">Options</span>: all ten options, shown together
+    (see <a href="options.html">Conversion options</a>).</li>
+  <li>For the file selected in the list: a <a href="#preview">preview</a> on the left, its name
+    and the <a href="#shot-data">shot data</a> in the middle and a
+    <a href="#histogram">histogram</a> on the right. In a narrow window the shot data stand below them.</li>
+  <li><span class="ui">Convert all</span>, <span class="ui">Convert selected</span> and
+    <span class="ui">Cancel</span>: start a run with all or with the selected files, and cancel it.
+    <span class="ui">Cancel</span> also stops a <a href="#subfolders">search for files</a>.</li>
+  <li>The progress display of a run. After the run the counts of the results are below it and, when files have
+    failed or were cancelled, <a href="#retry"><span class="ui">Try again</span></a>.</li>
+  <li>At the bottom right the version of the application, the <a href="#language">language</a> of the user
+    interface and <span class="ui">Help</span>, which opens this help.</li>
+</ul>
+<p>In a narrow window some commands show only their symbol. Keep the mouse pointer on it to see its name, often
+with the key (see <a href="#keyboard">Working with the keyboard</a>).</p>
+<p>The main window is shown in the light or the dark mode, as the app mode is set in Windows.</p>
+
+<h2 id="adding">Adding files and folders</h2>
+<ul>
+  <li><span class="ui">Add files…</span> opens a file dialog in which you choose X3F files.</li>
+  <li><span class="ui">Add folder…</span> opens a folder dialog in which you choose a folder.</li>
+  <li>You can also drag files and folders into the main window, for example from File Explorer. A
+    frame around the list shows that you can drop them.</li>
+</ul>
+<p>Only files with the extension <code>.x3f</code> are taken into the list, in any capitalisation
+(<code>.X3F</code> as well). All other files are ignored without notice. You can therefore add a folder
+that also holds other files, for example JPEG files.</p>
+
+<h3 id="subfolders">Folders and subfolders</h3>
+<p>A folder is searched at the moment you add it. The files directly in it are taken. When the option
+<span class="ui">Include subfolders</span> is switched on at this moment, the files of all its subfolders
+are taken as well. Links to other folders (junctions and symbolic links) are not followed.</p>
+<p>The option acts only when a folder is added: switching it on or off later does not change the files that
+are already in the list. To take in the subfolders of a folder that you added without them, switch the
+option on and add the folder again.</p>
+<p>With a large folder or a slow network drive the search can take a while. The mouse pointer shows this. Until
+the search has ended, you cannot start a conversion, so that none leaves out files that are still to come.
+<span class="ui">Cancel</span> stops the search; the files found until then stay in the list.
+<span class="ui">Clear</span> stops it as well and empties the list.</p>
+<p>When nothing can be added from a file or folder, for example because a network drive does not answer, the
+application says so at the end of the search, in one message for all of them.</p>
+
+<h3 id="listed-once">Each file is listed once</h3>
+<p>A file is listed only once. When you add it again, individually or with a folder, it keeps the way it was
+added first. This decides where its DNG file is written when a target folder is set
+(see <a href="options.html#target-folder">Target folder</a>).</p>
+
+<h3 id="removing">Removing files from the list</h3>
+<p><span class="ui">Remove</span> or the key <kbd>Del</kbd> removes the selected files from the list.
+<span class="ui">Clear</span> empties the list. The files on the disk stay as they are.</p>
+<p>The file list is not saved. When you start the application again, the list is empty.</p>
+
+<h3 id="context-menu">Context menu of the list</h3>
+<p>A click on the list with the right mouse button opens a menu with the commands for the selected files:
+<span class="ui">Convert selected</span>, <span class="ui">Show DNG file in Explorer</span>,
+<span class="ui">Show large preview</span> and <span class="ui">Remove selected</span>.</p>
+
+<h2 id="shot-data">Shot data</h2>
+<p>When you select a file in the list, its name and its shot data appear below the list: camera, lens, exposure
+time, aperture and ISO value.</p>
+<p>The lens is shown with its focal length and its largest aperture as the file stores them, for example
+“19 mm F2.8”, and for a zoom lens “17-50 mm F2.8”. The X3F file contains no lens name.</p>
+<p>When the shot data of the selected file cannot be read, <span class="ui">Shot data cannot be read</span>
+is shown in their place. This is also the case for a file of a Quattro camera.</p>
+
+<p>When several files are selected, shot data, preview and histogram are those of the one that was selected
+first.</p>
+
+<h2 id="preview">Preview</h2>
+<p>The preview shows the camera image, the picture that the camera itself computes and stores in the X3F file.
+It is there to recognise the shot. It does not show the effect of the conversion options.</p>
+<p>Preview and histogram are read in the background and appear shortly after the shot data, during a run a
+little later. While the histogram is still missing, <span class="ui">being computed …</span> is shown in its place.
+When the camera image cannot be read, <span class="ui">Preview cannot be read</span> is shown in
+its place.</p>
+
+<h3 id="large-preview">Large preview</h3>
+<p>A click on the preview shows the camera image large in a window of its own, also during a run. It is never
+shown larger than its own pixels. While the window is open you can go on working in the main window; it always
+shows the file that is selected there.</p>
+<ul>
+  <li>The arrows below the image and the arrow keys left and right select the previous and the next file of the
+    list. Between the arrows you see which file of the list it is.</li>
+  <li><span class="ui">Fit</span> shows the whole image, <span class="ui">100%</span> every single pixel, for example
+    to judge the sharpness. You move the visible part by dragging the image with the mouse or with
+    <kbd>Ctrl</kbd> and the arrow keys.</li>
+  <li><kbd>Esc</kbd> closes the window.</li>
+</ul>
+
+<h2 id="histogram">Histogram</h2>
+<p>The histogram shows how the brightness values of the shot are distributed: the grey area stands for the
+brightness, the lines for red, green and blue. Dark tones are on the left, light tones on the right; every stop
+has the same width. The vertical line shows the brightness from which on the camera image is white. The
+histogram reaches from 8 stops below to 3 stops above it; darker and lighter values are not drawn.</p>
+<p>It is computed from the raw data, not from the camera image. It therefore also shows the detail in
+highlights that are already white in the camera image and that you can still recover in the DNG. It does not
+depend on the conversion options.</p>
+<p><span class="ui">Sensor saturated</span> states the share of the pixels in which at least one layer of the
+sensor is at its limit. Detail is lost there completely or in part.</p>
+<p>When the histogram cannot be computed, <span class="ui">Histogram cannot be computed</span> is shown in its
+place. As a rule, such a file cannot be converted either.</p>
+
+<h2 id="start">Starting a run</h2>
+<p><span class="ui">Convert all</span> converts all files of the list with the current conversion
+options. Several files are converted at the same time; their number is set automatically from the number of
+processors and the free memory of the computer.</p>
+<p><span class="ui">Convert selected</span> converts only the files that are selected in the list. The other
+files keep their results.</p>
+<p>During a run:</p>
+<ul>
+  <li>the file list and the conversion options cannot be changed;</li>
+  <li><span class="ui">Cancel</span> is available;</li>
+  <li>the progress display shows how many files are done, and a progress bar. In the bar the progress within the
+    files that are being converted counts as well;</li>
+  <li>beside it you see about how long the run will still take, as soon as the first file has been converted. This is
+    an estimate from the time taken so far;</li>
+  <li>the column <span class="ui">Result</span> shows <span class="ui">Waiting</span> for each file, then
+    <span class="ui">Converting …</span> and finally its result with the cause or the notes
+    (see <a href="results.html">Results, causes and notes</a>). The symbol before it shows the state at a
+    glance;</li>
+  <li>the symbol of the application in the taskbar shows the progress as well. When you work in another window, it
+    draws your attention to the end of the run.</li>
+</ul>
+<p>A file that fails does not stop the run and does not affect the other files. A DNG file appears under its
+name only when it is completely written.</p>
+<p>At the end of the run the main window shows how many files of this run have each of the four results. There is no
+separate log window and no log file: the results are shown in the file list.</p>
+
+<h2 id="retry">Repeating failed and cancelled files</h2>
+<p><span class="ui">Try again</span> converts all files of the list again that have the result
+<span class="ui">Failed</span> or <span class="ui">Cancelled</span>. The files that are already converted are
+not converted again. The conversion options apply as they are set now; so remove the cause first
+(see <a href="results.html#causes">Causes</a>).</p>
+
+<h2 id="explorer">Finding the DNG files</h2>
+<ul>
+  <li><span class="ui">Show DNG</span> opens Explorer in the folder that contains the DNG file of the selected
+    file and marks it there. This works for files with the result <span class="ui">Converted</span> or
+    <span class="ui">Skipped</span>. When several files are selected, it applies to the one that was selected first. When the DNG
+    file no longer exists, only its folder opens.</li>
+  <li>The folder symbol to the right of the target folder opens the target folder.</li>
+</ul>
+<p>Both also work during a run. When a network drive does not answer, it can take a while until Explorer or a
+message appears. The mouse pointer shows this; you can go on working meanwhile.</p>
+
+<h2 id="cancel">Cancelling a run</h2>
+<p><span class="ui">Cancel</span> or the key <kbd>Esc</kbd> cancels the run:</p>
+<ul>
+  <li>no further file is started;</li>
+  <li>the conversions in progress are stopped without being completed, and the files that they have partly
+    written are deleted;</li>
+  <li>DNG files that are already complete remain;</li>
+  <li>the files that were not started and the files whose conversion was stopped get the result
+    <span class="ui">Cancelled</span>.</li>
+</ul>
+<p>With the rule <span class="ui">Overwrite</span> an existing target file is replaced only by a completely
+written DNG file. A cancelled conversion therefore leaves an existing target file as it was.</p>
+
+<h2 id="interrupted">When the computer is switched off during a run</h2>
+<p>During a run Windows does not go to sleep on its own; the screen can still switch off. When you sign out of
+Windows or shut it down during a run, the application cancels the run without asking.</p>
+<p>After a power failure a partly written file can remain in the folder of the DNG files. Its name consists of the
+name of the DNG file, a long row of letters and digits and the extension <code>.tmp</code>, for example
+<code>SDIM0001.dng.0f8c1e5a7b2d4c6e9a3b5d7f1c2e4a6b.tmp</code>. You can delete such files when no conversion is
+running. The application does not delete them itself.</p>
+
+<h2 id="closing">Closing the application during a run</h2>
+<p>When you close the main window during a run, the application asks: <span class="ui">A conversion is
+running. Cancel it and close the application?</span></p>
+<ul>
+  <li><span class="ui">Cancel and close</span> cancels the run as <span class="ui">Cancel</span> does, and then the
+    application closes.</li>
+  <li><span class="ui">Keep converting</span> goes on with the run, and the window stays open.</li>
+</ul>
+
+<h2 id="keyboard">Working with the keyboard</h2>
+<table>
+  <thead>
+    <tr><th>Key</th><th>Effect</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>O</kbd></td><td>Add files</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd></td><td>Add a folder</td></tr>
+    <tr><td><kbd>Del</kbd></td><td>Remove the files selected in the list from the list</td></tr>
+    <tr><td><kbd>Esc</kbd></td><td>Cancel the run or the search for files</td></tr>
+    <tr><td><kbd>F1</kbd></td><td>Open this help</td></tr>
+    <tr><td><kbd>Alt</kbd></td><td>Underline the letters of the commands and options. With <kbd>Alt</kbd> and the letter
+      you call the command or change the option.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="language">Language</h2>
+<p>The button with the globe at the bottom right shows the language. A click on it opens the choice of
+<span class="ui">Deutsch</span> and <span class="ui">English</span>. The choice is saved and takes effect the next time the application
+starts; the application says so: <span class="ui">The new language takes effect the next time the
+application starts.</span></p>
+<p>As long as you have not chosen a language, the application uses German when the display language of
+Windows is German, and English otherwise.</p>
+<p>Results, causes and notes are shown in the language of the user interface. Some causes are followed by
+the message of Windows, which is in the language of Windows
+(see <a href="results.html#causes">Causes</a>).</p>
+
+<h2 id="help">Help</h2>
+<p><span class="ui">Help</span> opens these pages in your default browser, in the language of the user
+interface. The pages are installed with the application and need no access to the internet.</p>
+
+<h2 id="settings">Settings</h2>
+<p>The application saves all conversion options, including the target folder, and the language. They are
+saved each time you change them and read when the application starts. When you close it, it also remembers the
+size and the place of the main window. The file list is not saved.</p>
+<p>When you have opened the application several times, each window keeps its own options until you close it. Only
+the option that you change is saved, so that the windows do not undo each other's changes.</p>
+<p>The settings are stored in the file</p>
+<p><code>%AppData%\Merrill Converter\settings.json</code></p>
+<p><code>%AppData%</code> stands for the folder <code>AppData\Roaming</code> of your Windows user account.
+To open the folder of the settings, type <code>%AppData%\Merrill Converter</code> into the address bar of
+File Explorer.</p>
+<ul>
+  <li>When the settings file is missing or cannot be read, the application starts with the values of a
+    fresh installation (see <a href="options.html#fresh">Conversion options</a>). You return to the options of a
+    fresh installation with <span class="ui">Defaults</span> above the options.</li>
+  <li>Installing a newer version and uninstalling neither change nor delete the settings file
+    (see <a href="installation.html">Installation</a>).</li>
+</ul>
+
+<h2 id="messages">Messages of the main window</h2>
+<p>In the following cases the main window shows a short message; afterwards the application goes on as
+usual. The first two messages are followed by a colon and the message of Windows, in the language of
+Windows.</p>
+<table>
+  <thead>
+    <tr><th>Message</th><th>Meaning</th><th>What you can do</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span class="ui">The settings cannot be saved</span></td>
+      <td>A changed setting could not be written into the settings file. It is in effect all the same until
+        you close the application. The message appears only once for the same cause.</td>
+      <td>Check that there is room on the drive and that you may write into the folder
+        <code>%AppData%\Merrill Converter</code> (see <a href="#settings">Settings</a>). Otherwise set the
+        setting again at the next start.</td>
+    </tr>
+    <tr>
+      <td><span class="ui">The folder “…” cannot be read</span></td>
+      <td>A folder that you wanted to add does not exist any more, or you may not read it. Nothing is added from
+        this folder; other files and folders that you dragged into the window together with it are
+        taken.</td>
+      <td>Check that the folder is still there and that you have access to it, and add it again.</td>
+    </tr>
+    <tr>
+      <td><span class="ui">“…” was not found, or its drive does not answer.</span></td>
+      <td>You dragged a file or a folder into the window that Windows does not find, for example because a
+        network drive is not connected. Nothing is added from it; other files and folders that you dragged into
+        the window together with it are taken.</td>
+      <td>Check that the drive is connected and that the file or the folder is still there, and add it
+        again.</td>
+    </tr>
+    <tr>
+      <td><span class="ui">Nothing was added from … paths:</span></td>
+      <td>Nothing could be added from several files and folders that you wanted to add together. Each path is listed
+        below with its reason, only the first ones when there are many.</td>
+      <td>As for the two messages above.</td>
+    </tr>
+    <tr>
+      <td><span class="ui">The help page cannot be opened</span></td>
+      <td>The help page is missing, or no program for HTML pages is set up on the computer. The message names
+        the path of the page.</td>
+      <td>Open the named file in a browser yourself. If it is missing, install the application again
+        (see <a href="installation.html">Installation</a>).</td>
+    </tr>
+    <tr>
+      <td><span class="ui">The folder “…” does not exist.</span></td>
+      <td>The target folder or the folder of the DNG file that you wanted to open does not exist or cannot be
+        reached.</td>
+      <td>A new target folder is created only by the first run. Otherwise check that the drive is connected and
+        whether the folder was moved or deleted.</td>
+    </tr>
+    <tr>
+      <td><span class="ui">Windows cannot show “…” in Explorer.</span></td>
+      <td>Windows could not open Explorer. The message names the file or the folder.</td>
+      <td>Open the folder in Explorer yourself.</td>
+    </tr>
+  </tbody>
+</table>
+</main>
+<footer>
+  <p>Merrill Converter Help · <a href="about.html">Licence and origin</a></p>
+</footer>
+</body>
+</html>

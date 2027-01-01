@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>MerrillConverter</AssemblyName>
+    <RootNamespace>MerrillConverter.App</RootNamespace>
+
+    <!-- Adaptation to the display scaling of each monitor (SRS-UI-020, architecture 8.5). -->
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+
+    <!--
+      The texts in Resources/Texts.resx are English; the German texts lie in
+      the satellite assembly built from Resources/Texts.de.resx (architecture 8.6).
+    -->
+    <NeutralLanguage>en</NeutralLanguage>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MerrillConverter.Core\MerrillConverter.Core.csproj" />
+  </ItemGroup>
+
+  <!--
+    The help pages (SRS-HLP-001, WP-7.1) lie beside the program file in the
+    build output and in the published output: help\help.css, help\de\*.html
+    and help\en\*.html, with the logo (SRS-ART-010) copied unchanged from
+    assets\logo.svg into each language folder.
+  -->
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)..\..\help\**\*" LinkBase="help" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="$(MSBuildThisFileDirectory)..\..\assets\logo.svg" Link="help\de\logo.svg" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="$(MSBuildThisFileDirectory)..\..\assets\logo.svg" Link="help\en\logo.svg" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!--
+    Icon and splash image (WP-6.7 to WP-6.9, architecture 8.11), linked
+    from assets/ at the repository root, not copied. The icon is the icon of
+    the program file; the images are resources of the application, for
+    example "/MerrillConverter;component/Assets/icon.ico".
+  -->
+  <PropertyGroup>
+    <ApplicationIcon>..\..\assets\icon.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="..\..\assets\icon.ico" Link="Assets\icon.ico" />
+    <!-- The splash image as delivered, with its marks of origin (SRS-ART-017). -->
+    <Resource Include="..\..\assets\original\splash.png" Link="Assets\splash.png" />
+  </ItemGroup>
+
+</Project>

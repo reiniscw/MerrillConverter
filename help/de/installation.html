@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Installation, Aktualisierung und Deinstallation – Hilfe zum Merrill Converter</title>
+<link rel="stylesheet" href="../help.css">
+</head>
+<body>
+<header class="page-head">
+  <a class="brand" href="index.html">
+    <img src="logo.svg" alt="Logo des Merrill Converter" width="56" height="56">
+    <span><span class="brand-name">Merrill Converter</span><span class="brand-sub">Hilfe</span></span>
+  </a>
+  <p class="language-switch"><a href="../en/installation.html" hreflang="en" lang="en">English</a></p>
+</header>
+<nav aria-label="Seiten der Hilfe">
+  <ul>
+    <li><a href="index.html">Übersicht</a></li>
+    <li><a href="operation.html">Bedienung</a></li>
+    <li><a href="options.html">Konvertierungsoptionen</a></li>
+    <li><a href="results.html">Ergebnisse, Ursachen und Hinweise</a></li>
+    <li><a href="installation.html" aria-current="page">Installation</a></li>
+    <li><a href="foveon.html">Foveon-Sensor</a></li>
+    <li><a href="about.html">Über</a></li>
+  </ul>
+</nav>
+<main>
+<h1>Installation, Aktualisierung und Deinstallation</h1>
+
+<h2 id="requirements">Voraussetzungen</h2>
+<p>Der Merrill Converter ist für Windows 11 auf x64-Computern ausgelegt. Das Installationsprogramm sperrt die
+Installation unter Windows 10 und unter Windows 11 für Arm nicht, wo die Anwendung in der Emulation von
+Windows läuft; beides ist ohne Gewähr. Das Installationspaket enthält die .NET-Laufzeit, die die Anwendung
+braucht; Sie müssen .NET also nicht installieren.</p>
+
+<h2 id="installing">Installieren</h2>
+<p>Die Anwendung wird mit einem MSI-Paket installiert. Die Dialoge des Installationsprogramms sind englisch.
+Das Installationsprogramm zeigt zuerst den Hinweis zu Gewährleistung und Haftung und die Lizenzbedingungen einiger
+Microsoft-Dateien der .NET-Laufzeit. Es fährt nur fort, wenn Sie ihnen zustimmen. Sie stehen auch in den Dateien
+<code>DISCLAIMER.txt</code> und <code>THIRD-PARTY-NOTICES.txt</code> im Installationsordner.</p>
+<p>Im Installationsprogramm wählen Sie:</p>
+<ul>
+  <li>den Umfang der Installation:
+    <ul>
+      <li>nur für den aktuellen Benutzer: Das braucht keine Administratorrechte und ist voreingestellt.
+        Vorgeschlagener Ordner: <code>%LocalAppData%\Programs\Merrill Converter</code>;</li>
+      <li>für alle Benutzer des Computers: Das Installationsprogramm fordert Administratorrechte an.
+        Vorgeschlagener Ordner: <code>%ProgramFiles%\Merrill Converter</code>;</li>
+    </ul>
+  </li>
+  <li>den Installationsordner, wenn Sie einen anderen als den vorgeschlagenen wollen;</li>
+  <li>ob ein Desktop-Symbol angelegt wird; diese Option ist anfangs nicht ausgewählt.</li>
+</ul>
+<p>Ein Eintrag im Startmenü wird immer angelegt. Die Hilfeseiten und die Lizenzdateien werden mit der
+Anwendung installiert.</p>
+
+<h2 id="smartscreen">Die SmartScreen-Warnung</h2>
+<p>Das MSI-Paket ist nicht signiert: Es trägt keine digitale Signatur, die seinen Herausgeber bestätigt. Wenn
+Sie ein Paket starten, von dem Windows weiß, dass es aus dem Internet heruntergeladen wurde, kann Microsoft
+Defender SmartScreen deshalb eine Warnung mit dem Titel „Der Computer wurde durch Windows geschützt“
+anzeigen: Der Start einer unbekannten App wurde verhindert. Die Warnung bedeutet, dass Windows den
+Herausgeber nicht prüfen kann; sie bedeutet nicht, dass das Paket schädlich ist.</p>
+<p>So installieren Sie trotzdem:</p>
+<ol>
+  <li>Klicken Sie in der Warnung auf „Weitere Informationen“. Der Name der Paketdatei und der Herausgeber
+    „Unbekannter Herausgeber“ werden angezeigt.</li>
+  <li>Prüfen Sie, ob es das Paket des Merrill Converter ist, das Sie starten wollten.</li>
+  <li>Klicken Sie auf „Trotzdem ausführen“. Das Installationsprogramm startet.</li>
+</ol>
+<p>Tun Sie das nur bei einem Paket, das Sie aus einer Quelle haben, der Sie vertrauen. Die Texte der Warnung
+erscheinen in der Sprache von Windows.</p>
+
+<h2 id="updating">Aktualisieren</h2>
+<p>Zum Aktualisieren installieren Sie das MSI-Paket der neueren Version. Es entfernt die installierte Version
+desselben Umfangs (aktueller Benutzer oder alle Benutzer) und installiert die neue. Die neue Version wird in
+den Ordner der installierten Version installiert, auch wenn für diese ein anderer als der vorgeschlagene Ordner
+gewählt wurde. Die Einstellungen bleiben erhalten.</p>
+<p>Das Installationsprogramm lehnt es ab, eine ältere Version über eine neuere zu installieren. Um zu einer
+älteren Version zurückzukehren, deinstallieren Sie zuerst die installierte Version.</p>
+
+<h2 id="scope">Den Umfang der Installation wechseln</h2>
+<p>Ein neueres Paket ersetzt nur die Installation desselben Umfangs; eine Installation für den anderen Umfang
+wird nicht ersetzt. <strong>Bevor Sie die Anwendung für einen anderen Umfang installieren</strong> (für alle
+Benutzer statt für den aktuellen Benutzer oder umgekehrt), <strong>deinstallieren Sie die installierte
+Version</strong>. Installieren Sie danach für den neuen Umfang.</p>
+
+<h2 id="uninstalling">Deinstallieren</h2>
+<p>Deinstallieren Sie die Anwendung mit der Deinstallationsfunktion von Windows: In den Windows-Einstellungen
+unter Apps &gt; Installierte Apps öffnen Sie neben Merrill Converter das Menü „…“ und wählen
+„Deinstallieren“. Die Deinstallation entfernt die installierten Dateien, den Eintrag im Startmenü und das
+Desktop-Symbol. Ihre X3F- und DNG-Dateien bleiben unberührt.</p>
+<p>Die Datei mit den Einstellungen bleibt erhalten (siehe <a href="operation.html#settings">Einstellungen</a>).
+Wenn Sie auch die Einstellungen entfernen wollen, löschen Sie den Ordner
+<code>%AppData%\Merrill Converter</code> selbst.</p>
+</main>
+<footer>
+  <p>Hilfe zum Merrill Converter · <a href="about.html">Lizenz und Herkunft</a></p>
+</footer>
+</body>
+</html>

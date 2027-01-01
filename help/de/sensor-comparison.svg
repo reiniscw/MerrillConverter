@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d" font-family="'Segoe UI', system-ui, -apple-system, sans-serif">
+<title id="t">Bayer-Sensor und Foveon-X3-Sensor im Vergleich</title>
+<desc id="d">Links ein Sensor mit Bayer-Filter: ein Mosaik aus roten, grünen und blauen Filtern über einer lichtempfindlichen Schicht. Rechts der Foveon-X3-Sensor: drei lichtempfindliche Schichten übereinander; blaues Licht wird vor allem oben, grünes in der Mitte und rotes unten aufgenommen.</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2433"/><stop offset="1" stop-color="#0f141d"/></linearGradient>
+<filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="960" height="540"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="960" height="540" rx="14" fill="url(#bg)"/>
+<path d="M480 40V500" stroke="#3a465c"/>
+<text x="240" y="48" font-size="24" fill="#e9edf4" text-anchor="middle" font-weight="600">Bayer-Sensor</text>
+<text x="720" y="48" font-size="24" fill="#e9edf4" text-anchor="middle" font-weight="600">Foveon X3 (Merrill)</text>
+<g opacity="1">
+<path d="M44 338L176 404L176 430L44 364Z" fill="#5d687b"/>
+<path d="M308 338L176 404L176 430L308 364Z" fill="#4b5567"/>
+<path d="M176 272L308 338L176 404L44 338Z" fill="#8d99ad"/>
+<path d="M198 283L66 349M154 283L286 349M220 294L88 360M132 294L264 360M242 305L110 371M110 305L242 371M264 316L132 382M88 316L220 382M286 327L154 393M66 327L198 393" stroke="#0f141d" stroke-width="1" fill="none" opacity=".45"/>
+</g>
+<path d="M110 278V329" stroke="#ff5b50" stroke-width="4.5" stroke-linecap="round" filter="url(#glow)"/>
+<path d="M103 327h14L110 338Z" fill="#ff5b50"/>
+<path d="M176 289V340" stroke="#35c878" stroke-width="4.5" stroke-linecap="round" filter="url(#glow)"/>
+<path d="M169 338h14L176 349Z" fill="#35c878"/>
+<path d="M242 278V329" stroke="#4f8fff" stroke-width="4.5" stroke-linecap="round" filter="url(#glow)"/>
+<path d="M235 327h14L242 338Z" fill="#4f8fff"/>
+<g opacity="0.95">
+<path d="M44 238L176 304L176 312L44 246Z" fill="#2b3446"/>
+<path d="M308 238L176 304L176 312L308 246Z" fill="#232b3a"/>
+<path d="M176 172L198 183L176 194L154 183Z" fill="#35c878" stroke="#0f141d" stroke-width="1.2"/>
+<path d="M198 183L220 194L198 205L176 194Z" fill="#ff5b50" stroke="#0f141d" stroke-width="1.2"/>
+<path d="M220 194L242 205L220 216L198 205Z" fill="#35c878" stroke="#0f141d" stroke-width="1.2"/>
+<path d="M242 205L264 216L242 227L220 216Z" fill="#ff5b50" stroke="#0f141d" stroke-width="1.2"/>
+<path d="M264 216L286 227L264 238L242 227Z" fill="#35c878" stroke="#0f141d" stroke-width="1.2"/>
+<path d="M286 227L308 238L286 249L264 238Z" fill="#ff5b50" stroke="#0f141d" stroke-width="1.2"/>
+<path d="M154 183L176 194L154 205L132 194Z" fill="#4f8fff" stroke="#0f141d" stroke-width="1.2"/>
+<path d="M176 194L198 205L176 216L154 205Z" fill="#35c878" stroke="#0f141d" stroke-width="1.2"/>
+<path d="M198 205L220 216L198 227L176 216Z" fill="#4f8fff" stroke="#0f141d" stroke-width="1.2"/>
+<path d="M220 216L242 227L220 238L198 227Z" fill="#35c878" stroke="#0f141d" stroke-width="1.2"/>
+<path d="M242 227L264 238L242 249L220 238Z" fill="#4f8fff" stroke="#0f141d" stroke-width="1.2"/>
+<path d="M264 238L286 249L264 260L242 249Z" fill="#35c878" stroke="#0f141d" stroke-width="1.2"/>
+<path d="M132 194L154 205L132 216L110 205Z" fill="#35c878" stroke="#0f141d" stroke-width="1.2"/>
+<path d="M154 205L176 216L154 227L132 216Z" fill="#ff5b50" stroke="#0f141d" stroke-width="1.2"/>
+<path d="M176 216L198 227L176 238L154 227Z" fill="#35c878" stroke="#0f141d" stroke-width="1.2"/>
+<path d="M198 227L220 238L198 249L176 238Z" fill="#ff5b50" stroke="#0f141d" stroke-width="1.2"/>
+<path d="M220 238L242 249L220 260L198 249Z" fill="#35c878" stroke="#0f141d" stroke-width="1.2"/>
+<path d="M242 249L264 260L242 271L220 260Z" fill="#ff5b50" stroke="#0f141d" stroke-width="1.2"/>
+<path d="M110 205L132 216L110 227L88 216Z" fill="#4f8fff" stroke="#0f141d" stroke-width="1.2"/>
+<path d="M132 216L154 227L132 238L110 227Z" fill="#35c878" stroke="#0f141d" stroke-width="1.2"/>
+<path d="M154 227L176 238L154 249L132 238Z" fill="#4f8fff" stroke="#0f141d" stroke-width="1.2"/>
+<path d="M176 238L198 249L176 260L154 249Z" fill="#35c878" stroke="#0f141d" stroke-width="1.2"/>
+<path d="M198 249L220 260L198 271L176 260Z" fill="#4f8fff" stroke="#0f141d" stroke-width="1.2"/>
+<path d="M220 260L242 271L220 282L198 271Z" fill="#35c878" stroke="#0f141d" stroke-width="1.2"/>
+<path d="M88 216L110 227L88 238L66 227Z" fill="#35c878" stroke="#0f141d" stroke-width="1.2"/>
+<path d="M110 227L132 238L110 249L88 238Z" fill="#ff5b50" stroke="#0f141d" stroke-width="1.2"/>
+<path d="M132 238L154 249L132 260L110 249Z" fill="#35c878" stroke="#0f141d" stroke-width="1.2"/>
+<path d="M154 249L176 260L154 271L132 260Z" fill="#ff5b50" stroke="#0f141d" stroke-width="1.2"/>
+<path d="M176 260L198 271L176 282L154 271Z" fill="#35c878" stroke="#0f141d" stroke-width="1.2"/>
+<path d="M198 271L220 282L198 293L176 282Z" fill="#ff5b50" stroke="#0f141d" stroke-width="1.2"/>
+<path d="M66 227L88 238L66 249L44 238Z" fill="#4f8fff" stroke="#0f141d" stroke-width="1.2"/>
+<path d="M88 238L110 249L88 260L66 249Z" fill="#35c878" stroke="#0f141d" stroke-width="1.2"/>
+<path d="M110 249L132 260L110 271L88 260Z" fill="#4f8fff" stroke="#0f141d" stroke-width="1.2"/>
+<path d="M132 260L154 271L132 282L110 271Z" fill="#35c878" stroke="#0f141d" stroke-width="1.2"/>
+<path d="M154 271L176 282L154 293L132 282Z" fill="#4f8fff" stroke="#0f141d" stroke-width="1.2"/>
+<path d="M176 282L198 293L176 304L154 293Z" fill="#35c878" stroke="#0f141d" stroke-width="1.2"/>
+</g>
+<path d="M110 78V229" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" filter="url(#glow)"/>
+<path d="M103 227h14L110 238Z" fill="#fff"/>
+<path d="M176 78V240" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" filter="url(#glow)"/>
+<path d="M169 238h14L176 249Z" fill="#fff"/>
+<path d="M242 78V229" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" filter="url(#glow)"/>
+<path d="M235 227h14L242 238Z" fill="#fff"/>
+<text x="316" y="226" font-size="15" fill="#a3afc2" text-anchor="start" font-weight="400">Farbfilter-Mosaik</text>
+<text x="316" y="344" font-size="15" fill="#a3afc2" text-anchor="start" font-weight="400">eine lichtempfindliche</text>
+<text x="316" y="364" font-size="15" fill="#a3afc2" text-anchor="start" font-weight="400">Schicht</text>
+<g opacity="0.93">
+<path d="M538 362L670 428L670 450L538 384Z" fill="#c43a31"/>
+<path d="M802 362L670 428L670 450L802 384Z" fill="#a92f27"/>
+<path d="M670 296L802 362L670 428L538 362Z" fill="#ff7a70"/>
+<path d="M692 307L560 373M648 307L780 373M714 318L582 384M626 318L758 384M736 329L604 395M604 329L736 395M758 340L626 406M582 340L714 406M780 351L648 417M560 351L692 417" stroke="#0f141d" stroke-width="1" fill="none" opacity=".45"/>
+</g>
+<g opacity="0.93">
+<path d="M538 284L670 350L670 372L538 306Z" fill="#1f9a58"/>
+<path d="M802 284L670 350L670 372L802 306Z" fill="#19834a"/>
+<path d="M670 218L802 284L670 350L538 284Z" fill="#50d58c"/>
+<path d="M692 229L560 295M648 229L780 295M714 240L582 306M626 240L758 306M736 251L604 317M604 251L736 317M758 262L626 328M582 262L714 328M780 273L648 339M560 273L692 339" stroke="#0f141d" stroke-width="1" fill="none" opacity=".45"/>
+</g>
+<g opacity="0.93">
+<path d="M538 206L670 272L670 294L538 228Z" fill="#2f62c4"/>
+<path d="M802 206L670 272L670 294L802 228Z" fill="#2553ab"/>
+<path d="M670 140L802 206L670 272L538 206Z" fill="#6aa0ff"/>
+<path d="M692 151L560 217M648 151L780 217M714 162L582 228M626 162L758 228M736 173L604 239M604 173L736 239M758 184L626 250M582 184L714 250M780 195L648 261M560 195L692 261" stroke="#0f141d" stroke-width="1" fill="none" opacity=".45"/>
+</g>
+<path d="M608 78V197" stroke="#bcd4ff" stroke-width="4.5" stroke-linecap="round" filter="url(#glow)"/>
+<path d="M601 195h14L608 206Z" fill="#bcd4ff"/>
+<path d="M670 78V206" stroke="#c9ffde" stroke-width="4.5" stroke-linecap="round" filter="url(#glow)"/>
+<path d="M670 206V274" stroke="#c9ffde" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9"/>
+<path d="M663 273h14L670 284Z" fill="#c9ffde"/>
+<path d="M732 78V206" stroke="#ffd0cc" stroke-width="4.5" stroke-linecap="round" filter="url(#glow)"/>
+<path d="M732 206V352" stroke="#ffd0cc" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9"/>
+<path d="M725 351h14L732 362Z" fill="#ffd0cc"/>
+<text x="818" y="210" font-size="15" fill="#e9edf4" text-anchor="start" font-weight="600">obere Schicht</text>
+<text x="818" y="230" font-size="15" fill="#4f8fff" text-anchor="start" font-weight="400">vor allem Blau</text>
+<text x="818" y="288" font-size="15" fill="#e9edf4" text-anchor="start" font-weight="600">mittlere Schicht</text>
+<text x="818" y="308" font-size="15" fill="#35c878" text-anchor="start" font-weight="400">vor allem Grün</text>
+<text x="818" y="366" font-size="15" fill="#e9edf4" text-anchor="start" font-weight="600">untere Schicht</text>
+<text x="818" y="386" font-size="15" fill="#ff5b50" text-anchor="start" font-weight="400">vor allem Rot</text>
+<text x="240" y="478" font-size="19" fill="#e9edf4" text-anchor="middle" font-weight="600">1 Messwert pro Pixel</text>
+<text x="240" y="504" font-size="15" fill="#a3afc2" text-anchor="middle" font-weight="400">die beiden anderen Farben werden geschätzt</text>
+<text x="720" y="478" font-size="19" fill="#e9edf4" text-anchor="middle" font-weight="600">3 Messwerte pro Pixel</text>
+<text x="720" y="504" font-size="15" fill="#a3afc2" text-anchor="middle" font-weight="400">alle drei am selben Ort gemessen</text>
+</svg>

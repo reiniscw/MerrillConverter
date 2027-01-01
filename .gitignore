@@ -1,0 +1,31 @@
+# Test data: only the 7 public-domain files of the acceptance test set are part
+# of the repository. Private shots and reference DNGs stay out.
+TestData/*
+!TestData/Acceptance/
+TestData/Acceptance/*
+!TestData/Acceptance/DP1Merrill/
+TestData/Acceptance/DP1Merrill/*
+!TestData/Acceptance/DP1Merrill/SDIM0555.X3F
+!TestData/Acceptance/DP2Merrill/
+TestData/Acceptance/DP2Merrill/*
+!TestData/Acceptance/DP2Merrill/DP2M1726.X3F
+!TestData/Acceptance/DP2Merrill/DP2M5265.X3F
+!TestData/Acceptance/DP2Merrill/SDIM0076.X3F
+!TestData/Acceptance/DP2Merrill/SDIM1223.X3F
+!TestData/DP3Merrill/
+TestData/DP3Merrill/*
+!TestData/DP3Merrill/_P3M9383.X3F
+!TestData/SD1Merrill/
+TestData/SD1Merrill/*
+!TestData/SD1Merrill/SDIM0042.X3F
+
+# Converted files of the prototype
+Output/
+
+# Build output
+bin/
+obj/
+artifacts/
+
+# Worktrees of parallel work
+.claude/

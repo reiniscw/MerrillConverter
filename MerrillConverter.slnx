@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MerrillConverter.App/MerrillConverter.App.csproj" />
+    <Project Path="src/MerrillConverter.Core/MerrillConverter.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MerrillConverter.App.Tests/MerrillConverter.App.Tests.csproj" />
+    <Project Path="tests/MerrillConverter.Core.Tests/MerrillConverter.Core.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/MerrillConverter.CommandLineConverter/MerrillConverter.CommandLineConverter.csproj" />
+    <Project Path="tools/MerrillConverter.DrawingTool/MerrillConverter.DrawingTool.csproj" />
+    <Project Path="tools/MerrillConverter.PreviewExtractor/MerrillConverter.PreviewExtractor.csproj" />
+  </Folder>
+</Solution>
